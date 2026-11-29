@@ -1,0 +1,9 @@
+{
+  "image": "libvirt",
+  "tag": "2026.1-ubuntu_noble-20261129223139",
+  "digest": "sha256:87cb964ef544c21d446b83100a72e922fdc66bd9881cfca3d381a1fc6cf2bb1f",
+  "image_reference": "ghcr.io/cloudification-io/libvirt@sha256:87cb964ef544c21d446b83100a72e922fdc66bd9881cfca3d381a1fc6cf2bb1f",
+  "generated_at": "2026-11-29T22:33:27.232786+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

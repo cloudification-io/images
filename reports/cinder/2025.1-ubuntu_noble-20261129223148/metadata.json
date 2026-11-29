@@ -1,0 +1,9 @@
+{
+  "image": "cinder",
+  "tag": "2025.1-ubuntu_noble-20261129223148",
+  "digest": "sha256:a1137795049e283636a4ddf4e889c8a5d6f85e2aa1d3d848284a092c57bee94d",
+  "image_reference": "ghcr.io/cloudification-io/cinder@sha256:a1137795049e283636a4ddf4e889c8a5d6f85e2aa1d3d848284a092c57bee94d",
+  "generated_at": "2026-11-29T22:32:54.841128+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

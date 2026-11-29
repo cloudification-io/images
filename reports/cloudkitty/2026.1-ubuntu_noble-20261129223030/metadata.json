@@ -1,0 +1,9 @@
+{
+  "image": "cloudkitty",
+  "tag": "2026.1-ubuntu_noble-20261129223030",
+  "digest": "sha256:e30edf44c310dedbe140263dd8e783ff7ff647b08f5c87739197208ced797427",
+  "image_reference": "ghcr.io/cloudification-io/cloudkitty@sha256:e30edf44c310dedbe140263dd8e783ff7ff647b08f5c87739197208ced797427",
+  "generated_at": "2026-11-29T22:31:23.590479+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

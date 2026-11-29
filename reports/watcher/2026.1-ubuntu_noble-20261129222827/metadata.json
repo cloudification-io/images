@@ -1,0 +1,9 @@
+{
+  "image": "watcher",
+  "tag": "2026.1-ubuntu_noble-20261129222827",
+  "digest": "sha256:65c2a596c61f42bea54a374b633b4cc0070f99e27ea188cb8d4d62f913bc70be",
+  "image_reference": "ghcr.io/cloudification-io/watcher@sha256:65c2a596c61f42bea54a374b633b4cc0070f99e27ea188cb8d4d62f913bc70be",
+  "generated_at": "2026-11-29T22:29:25.222090+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

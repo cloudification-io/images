@@ -1,0 +1,9 @@
+{
+  "image": "placement",
+  "tag": "2025.1-ubuntu_noble-20261129223054",
+  "digest": "sha256:8e680ed3d3a68e692355cc9b18470524baa8f8abdcc71ee0cc44ed377f58d1b5",
+  "image_reference": "ghcr.io/cloudification-io/placement@sha256:8e680ed3d3a68e692355cc9b18470524baa8f8abdcc71ee0cc44ed377f58d1b5",
+  "generated_at": "2026-11-29T22:31:55.873505+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

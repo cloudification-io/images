@@ -1,0 +1,9 @@
+{
+  "image": "openvswitch",
+  "tag": "latest-ubuntu_noble-20261129223023",
+  "digest": "sha256:3045974459e1cef3773241dc220e1e267dbc25cdc4ecfaa6722d9f85b9c6fceb",
+  "image_reference": "ghcr.io/cloudification-io/openvswitch@sha256:3045974459e1cef3773241dc220e1e267dbc25cdc4ecfaa6722d9f85b9c6fceb",
+  "generated_at": "2026-11-29T22:30:54.418944+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

@@ -1,0 +1,9 @@
+{
+  "image": "masakari",
+  "tag": "2026.1-ubuntu_noble-20261129223023",
+  "digest": "sha256:54b45098c3c2146177767f073238c297b74b731dbfbfe406ced42833f7d56e4b",
+  "image_reference": "ghcr.io/cloudification-io/masakari@sha256:54b45098c3c2146177767f073238c297b74b731dbfbfe406ced42833f7d56e4b",
+  "generated_at": "2026-11-29T22:31:29.921576+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

@@ -1,0 +1,9 @@
+{
+  "image": "neutron",
+  "tag": "2026.1-ubuntu_noble-20261129222824",
+  "digest": "sha256:195f50ddb22376c91e7cd79767d91ba39e726a76dc53b1fd00c69accf833962b",
+  "image_reference": "ghcr.io/cloudification-io/neutron@sha256:195f50ddb22376c91e7cd79767d91ba39e726a76dc53b1fd00c69accf833962b",
+  "generated_at": "2026-11-29T22:29:43.992648+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

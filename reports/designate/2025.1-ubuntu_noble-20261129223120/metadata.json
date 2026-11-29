@@ -1,0 +1,9 @@
+{
+  "image": "designate",
+  "tag": "2025.1-ubuntu_noble-20261129223120",
+  "digest": "sha256:53e97ae270c6e55d45b4adf74664f326027e074f418da6332f72b95b7e93da5e",
+  "image_reference": "ghcr.io/cloudification-io/designate@sha256:53e97ae270c6e55d45b4adf74664f326027e074f418da6332f72b95b7e93da5e",
+  "generated_at": "2026-11-29T22:32:13.237223+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

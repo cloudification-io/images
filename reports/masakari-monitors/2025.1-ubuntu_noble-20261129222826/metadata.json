@@ -1,0 +1,9 @@
+{
+  "image": "masakari-monitors",
+  "tag": "2025.1-ubuntu_noble-20261129222826",
+  "digest": "sha256:dff1e7d8514e96921bcaf85f593f628c2b479e27f1e6ac0e1c71866e82b1c743",
+  "image_reference": "ghcr.io/cloudification-io/masakari-monitors@sha256:dff1e7d8514e96921bcaf85f593f628c2b479e27f1e6ac0e1c71866e82b1c743",
+  "generated_at": "2026-11-29T22:29:52.940407+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

@@ -1,0 +1,9 @@
+{
+  "image": "barbican",
+  "tag": "2026.1-ubuntu_noble-20261129222833",
+  "digest": "sha256:7fc0459ddaf5491caa96111152c8cf8289576fe5ce91fd04e3d42aa89daf5895",
+  "image_reference": "ghcr.io/cloudification-io/barbican@sha256:7fc0459ddaf5491caa96111152c8cf8289576fe5ce91fd04e3d42aa89daf5895",
+  "generated_at": "2026-11-29T22:29:29.806862+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

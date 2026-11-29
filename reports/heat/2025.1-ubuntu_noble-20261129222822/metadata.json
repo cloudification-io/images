@@ -1,0 +1,9 @@
+{
+  "image": "heat",
+  "tag": "2025.1-ubuntu_noble-20261129222822",
+  "digest": "sha256:fa6cfe2fc1ab8150ae775fbeabb579c58f35770186f0f0f68f3d878e40c22163",
+  "image_reference": "ghcr.io/cloudification-io/heat@sha256:fa6cfe2fc1ab8150ae775fbeabb579c58f35770186f0f0f68f3d878e40c22163",
+  "generated_at": "2026-11-29T22:29:48.874652+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

@@ -1,0 +1,9 @@
+{
+  "image": "octavia",
+  "tag": "2026.1-ubuntu_noble-20261129222830",
+  "digest": "sha256:98d5d8bc27d962b9256ab36cde5f93a396cb5f8d99340889319e7703812ecec1",
+  "image_reference": "ghcr.io/cloudification-io/octavia@sha256:98d5d8bc27d962b9256ab36cde5f93a396cb5f8d99340889319e7703812ecec1",
+  "generated_at": "2026-11-29T22:29:50.017863+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

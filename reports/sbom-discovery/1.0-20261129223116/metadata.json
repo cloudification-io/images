@@ -1,0 +1,9 @@
+{
+  "image": "sbom-discovery",
+  "tag": "1.0-20261129223116",
+  "digest": "sha256:4a1f1c768a692d5c91f7b8b4d52852cae4953ae46f2398ac63b140ae16be0ea2",
+  "image_reference": "ghcr.io/cloudification-io/sbom-discovery@sha256:4a1f1c768a692d5c91f7b8b4d52852cae4953ae46f2398ac63b140ae16be0ea2",
+  "generated_at": "2026-11-29T22:31:55.165271+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

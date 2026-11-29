@@ -1,0 +1,9 @@
+{
+  "image": "ceph",
+  "tag": "v19.2.2-20261129223023",
+  "digest": "sha256:5c358105243b4e72de0204713b8816df70f4b7d6dae219970be8ab12dde011d1",
+  "image_reference": "ghcr.io/cloudification-io/ceph@sha256:5c358105243b4e72de0204713b8816df70f4b7d6dae219970be8ab12dde011d1",
+  "generated_at": "2026-11-29T22:32:29.186223+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

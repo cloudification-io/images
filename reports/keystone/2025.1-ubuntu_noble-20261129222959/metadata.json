@@ -1,0 +1,9 @@
+{
+  "image": "keystone",
+  "tag": "2025.1-ubuntu_noble-20261129222959",
+  "digest": "sha256:5c1d9ae519d40cb9e8e0d2ba39887aae383726886c2c02cbbd8cf7a88220983a",
+  "image_reference": "ghcr.io/cloudification-io/keystone@sha256:5c1d9ae519d40cb9e8e0d2ba39887aae383726886c2c02cbbd8cf7a88220983a",
+  "generated_at": "2026-11-29T22:31:22.497766+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

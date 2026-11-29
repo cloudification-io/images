@@ -1,0 +1,9 @@
+{
+  "image": "glance",
+  "tag": "2025.1-ubuntu_noble-20261129222829",
+  "digest": "sha256:ab391876e4a0b3ff08e0c1f96ed377a6f9a28d787f0cc9bd8c977cbb916dcc56",
+  "image_reference": "ghcr.io/cloudification-io/glance@sha256:ab391876e4a0b3ff08e0c1f96ed377a6f9a28d787f0cc9bd8c977cbb916dcc56",
+  "generated_at": "2026-11-29T22:30:01.984036+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

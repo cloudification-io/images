@@ -1,0 +1,9 @@
+{
+  "image": "openstack-tools",
+  "tag": "1.0-2026.1-20261129223024",
+  "digest": "sha256:2a339ffc43cfc23f4bd1ad04f09dd2e406d4f5f48d33765570e2290348afa97f",
+  "image_reference": "ghcr.io/cloudification-io/openstack-tools@sha256:2a339ffc43cfc23f4bd1ad04f09dd2e406d4f5f48d33765570e2290348afa97f",
+  "generated_at": "2026-11-29T22:31:08.752237+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

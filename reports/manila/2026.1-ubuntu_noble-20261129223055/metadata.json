@@ -1,0 +1,9 @@
+{
+  "image": "manila",
+  "tag": "2026.1-ubuntu_noble-20261129223055",
+  "digest": "sha256:99c1cbf61649208e987097eab9922d0dd423a91b73c7fec83699c5c25465fabe",
+  "image_reference": "ghcr.io/cloudification-io/manila@sha256:99c1cbf61649208e987097eab9922d0dd423a91b73c7fec83699c5c25465fabe",
+  "generated_at": "2026-11-29T22:31:57.395701+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}
