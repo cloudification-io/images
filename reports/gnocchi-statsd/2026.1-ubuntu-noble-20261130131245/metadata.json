@@ -1,0 +1,9 @@
+{
+  "image": "gnocchi-statsd",
+  "tag": "2026.1-ubuntu-noble-20261130131245",
+  "digest": "sha256:0fc2aeed842a965e5b3244879eb5e5e118f00781760f9733614f29871fc631a4",
+  "image_reference": "ghcr.io/cloudification-io/gnocchi-statsd@sha256:0fc2aeed842a965e5b3244879eb5e5e118f00781760f9733614f29871fc631a4",
+  "generated_at": "2026-11-30T13:13:57.517476+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

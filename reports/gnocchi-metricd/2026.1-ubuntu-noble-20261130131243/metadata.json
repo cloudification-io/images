@@ -1,0 +1,9 @@
+{
+  "image": "gnocchi-metricd",
+  "tag": "2026.1-ubuntu-noble-20261130131243",
+  "digest": "sha256:b845733757965abda3fbe08af1d0218eae5a9b41a54ed310182b3fcfdb4dbf9f",
+  "image_reference": "ghcr.io/cloudification-io/gnocchi-metricd@sha256:b845733757965abda3fbe08af1d0218eae5a9b41a54ed310182b3fcfdb4dbf9f",
+  "generated_at": "2026-11-30T13:13:58.538043+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}
