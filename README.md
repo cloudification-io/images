@@ -32,7 +32,7 @@ export USE_TIMESTAMP="false"
 
 ## Building specific images or releases only
 
-`IMAGES` takes a comma-separated list of image names, `OPENSTACK_RELEASE` a single release; both are filters, empty means all. A release filter never matches images without releases (openvswitch, sbom-discovery, snmptrapd, ceph); build those by name.
+`IMAGES` takes a comma-separated list of image names, `OPENSTACK_RELEASE` a single release; both are filters, empty means all. A release filter never matches images without releases (openvswitch, sbom-discovery, snmptrapd); build those by name. For `ceph` the release is the Ceph tag, e.g. `IMAGES=ceph OPENSTACK_RELEASE=v20.2.4`.
 
 ```bash
 export IMAGES="nova,neutron"

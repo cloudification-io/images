@@ -11,14 +11,10 @@ Fix by selecting only the InternalIP address type.
 
 Signed-off-by: Cloudification <ops@cloudification.io>
 ---
- src/pybind/mgr/rook/rook_cluster.py | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
 diff --git a/src/pybind/mgr/rook/rook_cluster.py b/src/pybind/mgr/rook/rook_cluster.py
-index 16d498a70e3..029546f038e 100644
 --- a/src/pybind/mgr/rook/rook_cluster.py
 +++ b/src/pybind/mgr/rook/rook_cluster.py
-@@ -890,7 +890,11 @@ class RookCluster(object):
+@@ -923,7 +923,11 @@
          for node in self.nodes.items:
              spec = orchestrator.HostSpec(
                  node.metadata.name,
@@ -33,4 +29,3 @@ index 16d498a70e3..029546f038e 100644
              ret.append(spec)
 -- 
 2.43.0
-
