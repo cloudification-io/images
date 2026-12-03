@@ -1,0 +1,9 @@
+{
+  "image": "nova",
+  "tag": "2025.1-ubuntu_noble-20261203155526",
+  "digest": "sha256:f96d95ff61a213b6bd3da426f591ba71cce56247acf65fb48923c2e7058b66ef",
+  "image_reference": "ghcr.io/cloudification-io/nova@sha256:f96d95ff61a213b6bd3da426f591ba71cce56247acf65fb48923c2e7058b66ef",
+  "generated_at": "2026-12-03T15:56:48.561694+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}
