@@ -315,10 +315,16 @@ images:
     paths:
       - snmptrapd/
 
+  # Ceph with the rook/nfs mgr patches (ceph/patches/). "release" is the Ceph tag
+  # here; matrix.sh hands it to the Dockerfile as OPENSTACK_RELEASE. Every patch in
+  # ceph/patches/<major>/ is applied to mgr/nfs/cluster.py in name order; a new
+  # major needs a new directory. Tags must be unique per build (Rook only rolls
+  # on a changed image string).
   - name: ceph
     dockerfile: ceph/Dockerfile
     context: ceph
-    tag_template: "v19.2.2"
-    base_image: "quay.io/ceph/ceph:v19.2.2"
+    tag_template: "{release}"
+    releases: ["v19.2.2", "v19.2.6", "v20.2.4"]
+    base_image: "quay.io/ceph/ceph:{release}"
     paths:
       - ceph/

@@ -3,7 +3,8 @@
 #
 #   IMAGES=nova,keystone      only these image names (empty = all)
 #   OPENSTACK_RELEASE=2026.1  only this release (empty = all releases listed in images.yaml;
-#                             never matches release-less images such as ceph)
+#                             never matches release-less images such as openvswitch;
+#                             for ceph the release is the Ceph tag, e.g. v20.2.4)
 #   REGISTRY_PREFIX=cloudification
 #   USE_TIMESTAMP=true        append -YYYYmmddHHMMSS to the tag
 #   PUSH_IMAGES=true         push after building (default: false; CI publishes)

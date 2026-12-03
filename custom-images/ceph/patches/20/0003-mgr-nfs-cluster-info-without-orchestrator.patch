@@ -1,0 +1,53 @@
+Subject: [PATCH 3/3] mgr/nfs: cluster info without an orchestrator backend
+
+Rook >= 1.20.6 force-disables its rook mgr module on Ceph 20.2.2-20.2.4,
+so no orchestrator backend is configured. `ceph nfs cluster info` then
+fails with "No orchestrator configured" at list_daemons() and
+describe_service(), before the config-key virtual_ip fallback from
+patch 0002 is reached. Manila's CephFS-NFS driver needs that call for
+export locations.
+
+Treat NoOrchestrator as "no backends, no ingress" so the result is
+{"virtual_ip": <config-key mgr/nfs/<cluster_id>/virtual_ip>, "backend": []}.
+With an orchestrator configured the behaviour is unchanged.
+Applies on top of 0002-mgr-nfs-fix-cluster-info-rook.patch.
+---
+diff --git a/src/pybind/mgr/nfs/cluster.py b/src/pybind/mgr/nfs/cluster.py
+index 76aa641..0ff1420 100644
+--- a/src/pybind/mgr/nfs/cluster.py
++++ b/src/pybind/mgr/nfs/cluster.py
+@@ -205,9 +205,17 @@ class NFSCluster:
+             raise ErrorResponse.wrap(e)
+ 
+     def _show_nfs_cluster_info(self, cluster_id: str) -> Dict[str, Any]:
+-        completion = self.mgr.list_daemons(daemon_type='nfs')
+-        # Here completion.result is a list DaemonDescription objects
+-        clusters = orchestrator.raise_if_exception(completion)
++        try:
++            completion = self.mgr.list_daemons(daemon_type='nfs')
++            # Here completion.result is a list DaemonDescription objects
++            clusters = orchestrator.raise_if_exception(completion)
++        except orchestrator.NoOrchestrator:
++            # Rook force-disables its mgr module on Ceph 20.2.2-20.2.4, so no
++            # orchestrator backend is set. Report no backends; virtual_ip comes
++            # from the config-key below, which is what Manila uses.
++            log.info("NFS cluster %s: no orchestrator configured, "
++                     "using mgr/nfs/%s/virtual_ip only", cluster_id, cluster_id)
++            clusters = []
+         backends: List[Dict[str, Union[Any]]] = []
+ 
+         for cluster in clusters:
+@@ -269,8 +277,11 @@ class NFSCluster:
+             'virtual_ip': None,
+             'backend': backends,
+         }
+-        sc = self.mgr.describe_service(service_type='ingress')
+-        services = orchestrator.raise_if_exception(sc)
++        try:
++            sc = self.mgr.describe_service(service_type='ingress')
++            services = orchestrator.raise_if_exception(sc)
++        except orchestrator.NoOrchestrator:
++            services = []
+         for i in services:
+             spec = cast(IngressSpec, i.spec)
+             if spec.backend_service == f'nfs.{cluster_id}':

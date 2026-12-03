@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       openstack_release:
-        description: "OpenStack release filter (empty = all; a value also drops images without releases, e.g. ceph)"
+        description: "OpenStack release filter (empty = all; a value also drops images without releases, e.g. openvswitch; for ceph the release is the Ceph tag, e.g. v20.2.4)"
         required: false
         default: ""
         type: string
