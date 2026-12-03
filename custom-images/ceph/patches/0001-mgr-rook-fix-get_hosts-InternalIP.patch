@@ -14,7 +14,7 @@ Signed-off-by: Cloudification <ops@cloudification.io>
 diff --git a/src/pybind/mgr/rook/rook_cluster.py b/src/pybind/mgr/rook/rook_cluster.py
 --- a/src/pybind/mgr/rook/rook_cluster.py
 +++ b/src/pybind/mgr/rook/rook_cluster.py
-@@ -923,7 +923,11 @@
+@@ -894,7 +894,11 @@ class RookCluster(object):
          for node in self.nodes.items:
              spec = orchestrator.HostSpec(
                  node.metadata.name,

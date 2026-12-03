@@ -27,7 +27,7 @@ COPY --from=ceph-base \
 #         its mgr module on Ceph 20.2.2-20.2.4); needed by Manila CephFS-NFS
 COPY patches/ /patches/
 
-# -F0: fail instead of applying a hunk with fuzz at the wrong place
+# -F0: no context fuzz; a hunk can still apply at a line offset
 RUN set -eu; \
     major="${CEPH_VERSION#v}"; major="${major%%.*}"; \
     test -d "/patches/${major}" || { echo "no patch set for Ceph ${CEPH_VERSION}" >&2; exit 1; }; \

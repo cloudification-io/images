@@ -2,15 +2,15 @@ From ec1d33143df18fb07854b22ee784951b91d06462 Mon Sep 17 00:00:00 2001
 From: Kiran Pawar <kinpaa@gmail.com>
 Date: Sun, 6 Sep 2026 11:17:21 +0530
 Subject: [PATCH 2/2] mgr/nfs: fix cluster info for Rook deployments
- 
+
 Two fixes for Rook-deployed NFS clusters:
- 
+
 1. Use Kubernetes NFS Service ClusterIP instead of node IP for backend
    addresses. With Rook, NFS daemons run as pods and their stable address
    is the Kubernetes Service ClusterIP, not the node IP. Match the service
    using the ceph_daemon_id label which maps exactly to the daemon_id
    (e.g. 'ceph-nfs-a', 'ceph-nfs-b').
- 
+
 2. Populate virtual_ip from Ceph config-key store for Rook deployments.
    Rook does not deploy a Ceph ingress service, so virtual_ip is always
    null when looking at ingress services. Allow operators to set the VIP
@@ -101,4 +101,3 @@ diff --git a/src/pybind/mgr/nfs/cluster.py b/src/pybind/mgr/nfs/cluster.py
  
 -- 
 2.43.0
- 
