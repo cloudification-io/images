@@ -17,3 +17,8 @@ RUN apt-get update \
     && useradd -u ${TSS_UID} -g ${TSS_USER} -M -d /var/lib/swtpm -s /usr/sbin/nologin -c "${TSS_USER} user" ${TSS_USER} \
     && mkdir -p /var/lib/swtpm-localca \
     && chown ${TSS_USER}:${TSS_USER} /var/lib/swtpm-localca
+
+# virtiofsd passes Manila shares that Nova mounts on the host into the guest.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends virtiofsd \
+    && rm -rf /var/lib/apt/lists/*

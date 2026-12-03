@@ -23,5 +23,5 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=from=overrides,target=/overrides \
     /overrides/apply.sh "$OPENSTACK_RELEASE"
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ovmf qemu-block-extra \
+    && apt-get install -y --no-install-recommends ovmf qemu-block-extra nfs-common \
     && rm -rf /var/lib/apt/lists/*
