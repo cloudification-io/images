@@ -3,7 +3,7 @@
   "tag": "ubuntu_noble-20261118",
   "digest": "sha256:d08525159c09b1c29535b2d748099493573c55c5946043cb869d89671b1ded1f",
   "image_reference": "ghcr.io/cloudification-io/ovn@sha256:d08525159c09b1c29535b2d748099493573c55c5946043cb869d89671b1ded1f",
-  "generated_at": "2026-11-30T10:46:35.228429+00:00",
+  "generated_at": "2026-12-04T12:43:42.013554+00:00",
   "report": "index.html",
   "critical_vulnerabilities": 4
 }

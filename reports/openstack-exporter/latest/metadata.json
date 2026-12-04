@@ -1,9 +1,9 @@
 {
   "image": "openstack-exporter",
   "tag": "latest",
-  "digest": "sha256:eed7cbc5b14ca7455181235f3c7046ceae5a50e591711661b32b492e289a3593",
-  "image_reference": "ghcr.io/cloudification-io/openstack-exporter@sha256:eed7cbc5b14ca7455181235f3c7046ceae5a50e591711661b32b492e289a3593",
-  "generated_at": "2026-11-30T10:46:19.469174+00:00",
+  "digest": "sha256:3234719755931153fe29d3adc45c86a37bf5e7b96763fb8a43f1fc76ac74adde",
+  "image_reference": "ghcr.io/cloudification-io/openstack-exporter@sha256:3234719755931153fe29d3adc45c86a37bf5e7b96763fb8a43f1fc76ac74adde",
+  "generated_at": "2026-12-04T12:43:30.343064+00:00",
   "report": "index.html",
   "critical_vulnerabilities": 0
 }

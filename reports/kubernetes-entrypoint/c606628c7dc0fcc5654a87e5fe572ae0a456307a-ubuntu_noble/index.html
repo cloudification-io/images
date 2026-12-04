@@ -418,8 +418,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
   "Trivy": {
     "Version": "0.70.0"
   },
-  "ReportID": "01a22c10-284b-7127-b281-e0b5a4a03ec8",
-  "CreatedAt": "2026-11-30T10:46:26.123076787Z",
+  "ReportID": "01a24115-1001-7c0e-8db0-ae5ffcdd0804",
+  "CreatedAt": "2026-12-04T12:43:49.121792011Z",
   "ArtifactID": "sha256:54274b631272a93b2ff689b0c8fcd580ee3d3bad94e08a7618d6b1f61e566fbf",
   "ArtifactName": "ghcr.io/cloudification-io/kubernetes-entrypoint@sha256:8bb1ee400c0cb6f7ca09a1db6561caab1b287554783123d756af24c15d380411",
   "ArtifactType": "container_image",
@@ -7393,7 +7393,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "bb70f05664e72053"
           },
           "InstalledVersion": "1:2.39.3-9ubuntu6.6",
-          "Status": "affected",
+          "FixedVersion": "2.39.3-9ubuntu6.7",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -7462,6 +7463,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://linux.oracle.com/cve/CVE-2026-76642.html",
             "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+            "https://ubuntu.com/security/notices/USN-9444-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-76642",
             "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
           ],
@@ -7673,7 +7675,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "bbbf32cd06155ed6"
           },
           "InstalledVersion": "2.39.3-9ubuntu6.6",
-          "Status": "affected",
+          "FixedVersion": "2.39.3-9ubuntu6.7",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -7742,11 +7745,300 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://linux.oracle.com/cve/CVE-2026-76642.html",
             "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+            "https://ubuntu.com/security/notices/USN-9444-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-76642",
             "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
           ],
           "PublishedDate": "2026-09-03T13:06:08.44Z",
           "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-100290",
+          "PkgID": "libc-bin@2.39-0ubuntu8.9",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "121e4eed3d52006e"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-100290",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:e3f4ff7482062ac18181e985139797f8c0a226b16d0e64492ca982f6b5ce7530",
+          "Title": "glibc: glibc: Denial of Service via memory allocation failure during regular expression processing",
+          "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 to version 2.44 may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  The re_dfa_add_node (the NFA node table) and build_range_exp (bracket ranges) grow several arrays with consecutive realloc calls and store the new pointers only after all of them succeed.  When a later call fails, the pattern buffer keeps pointers to blocks that were already freed, and the error cleanup frees them again.  In regexec, the back-reference cache (match_ctx_add_entry) frees its array when a realloc fails but keeps the pointer, which is freed again on the error path.\n\nAn attacker does not need to supply a crafted regular expression: patterns large enough to grow these arrays are common.  The failure has to hit a specific allocation, though, so the issue can only be reached when the system is already under memory pressure.  An attacker who supplies the pattern or the subject string has little control over which allocation fails, so the expected impact is a crash of the process.  This issue affects all architectures and ABIs supported by the GNU C Library.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-415"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-100290",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-100290",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=31935",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34991",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0028",
+            "https://www.cve.org/CVERecord?id=CVE-2026-100290"
+          ],
+          "PublishedDate": "2026-11-11T16:17:24.667Z",
+          "LastModifiedDate": "2026-11-17T15:17:27.667Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-115819",
+          "PkgID": "libc-bin@2.39-0ubuntu8.9",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "121e4eed3d52006e"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115819",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:bc834493b67b25d792ed992ceb8e2989020a450e69ae735750c56bf8604583fd",
+          "Title": "glibc: glibc: Memory corruption via out-of-bounds write in wide scanf functions",
+          "Description": "Calling the wide scanf family of functions (swscanf, fwscanf, wscanf, vswscanf, vfwscanf and vwscanf) with a %s or %[ conversion without the 'l' length modifier in the GNU C Library version 2.2 to version 2.44 writes an extra null byte one past the end of the destination array when the converted multibyte string and its terminating null byte exactly fill that array.\n\nThese conversions store each wide input character into the caller's char array as a multibyte sequence.  The conversion ends with the sequence that returns to the initial shift state, which also stores the terminating null byte, and the functions then append a second null byte.  A destination sized for the converted string and one terminator, as the C standard requires the caller to provide, is therefore written one byte past its end.  The out-of-bounds byte is always a null byte, which may corrupt adjacent data or crash the process.  An attacker who supplies the input can trigger the overflow with a string whose converted length exactly fills the destination.\n\nThe narrow scanf functions, the %ls and %l[ conversions into a wchar_t array, and the 'a' and 'm' allocation modifiers are not affected, and storing a wide scanf conversion into a narrow char array is uncommon.  This issue affects all architectures and ABIs supported by the GNU C Library.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-193"
+          ],
+          "VendorSeverity": {
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+              "V3Score": 4.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-115819",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-115819",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34989",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0027",
+            "https://www.cve.org/CVERecord?id=CVE-2026-115819"
+          ],
+          "PublishedDate": "2026-11-11T16:17:24.98Z",
+          "LastModifiedDate": "2026-11-17T15:17:31.913Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121757",
+          "PkgID": "libc-bin@2.39-0ubuntu8.9",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "121e4eed3d52006e"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:d842e1488666722b91d78c39f863099d378832c01cf75b8b9d747c751095d1cf",
+          "Title": "glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
+          "Description": "Converting crafted CP949 input to UTF-8 character encoding and ignoring invalid characters, in the GNU C Library version 2.1 or later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the CP949 decoder encounters an invalid input byte sequence like '\\xa2\\xe8' it ends up advancing the pointer tracking the read buffer position twice.  If //IGNORE is set on the destination encoding and this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the target iconv function needs to set //IGNORE on the destination of the conversion and the input and encoding needs to be attacker controlled.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-126"
+          ],
+          "VendorSeverity": {
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-121757",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-121757",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35016",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0029",
+            "https://www.cve.org/CVERecord?id=CVE-2026-121757",
+            "https://www.openwall.com/lists/oss-security/2026/11/17/32"
+          ],
+          "PublishedDate": "2026-11-17T23:17:45.723Z",
+          "LastModifiedDate": "2026-11-23T16:22:17.953Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121758",
+          "PkgID": "libc-bin@2.39-0ubuntu8.9",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "121e4eed3d52006e"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121758",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:65b1db64aa8dd888c924b5d1cd1583a03d0c38870e2d82eb44cd2691121cbe83",
+          "Title": "glibc: glibc: Denial of Service via out-of-bounds read in ISO-2022-CN-EXT decoder",
+          "Description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-126"
+          ],
+          "VendorSeverity": {
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-121758",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-121758",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0030",
+            "https://www.cve.org/CVERecord?id=CVE-2026-121758",
+            "https://www.openwall.com/lists/oss-security/2026/11/17/32"
+          ],
+          "PublishedDate": "2026-11-17T23:17:45.85Z",
+          "LastModifiedDate": "2026-11-24T15:17:15.527Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124024",
+          "PkgID": "libc-bin@2.39-0ubuntu8.9",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "121e4eed3d52006e"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124024",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:1c21ee5e719cf0b6fe6ba5277b43c906b5fdb95f912b236759a58cd65aace70a",
+          "Title": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
+          "Description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-126"
+          ],
+          "VendorSeverity": {
+            "ubuntu": 2
+          },
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0031",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124024",
+            "https://www.openwall.com/lists/oss-security/2026/11/17/32"
+          ],
+          "PublishedDate": "2026-11-17T23:17:46.107Z",
+          "LastModifiedDate": "2026-11-23T16:22:17.953Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-126765",
+          "PkgID": "libc-bin@2.39-0ubuntu8.9",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "121e4eed3d52006e"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-126765",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:ae99d81a6bbe015ec48d10b8713c6fa3feac1c853847abb7fd9b756e784536ca",
+          "Title": "glibc: glibc: Denial of Service via double free in glob functions",
+          "Description": "The glob functions in the GNU C Library versions 2.44 and earlier may free the same heap block twice when a memory allocation fails while glob prepends the directory name to the names it matched.  The names already rewritten are freed, but their pointers stay in the result vector, and the error path frees them again with globfree.\n\nThe allocation must fail after at least one name has been rewritten, so the issue can only be reached when the process is already close to its memory limit, for example under an address space limit (RLIMIT_AS) or on a 32-bit system.  The attacker needs control to make the result large enough to make the program or service run out of memory, either by controlling the glob pattern and having knowledge of the filesystem layout or through other means.  This issue affects all architectures and ABIs supported by the GNU C Library.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-415"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/11/19/9",
+            "https://access.redhat.com/security/cve/CVE-2026-126765",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-126765",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34993",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0032",
+            "https://sourceware.org/pipermail/libc-alpha/2026-November/182067.html",
+            "https://www.cve.org/CVERecord?id=CVE-2026-126765",
+            "https://www.openwall.com/lists/oss-security/2026/11/19/9"
+          ],
+          "PublishedDate": "2026-11-19T19:17:19.113Z",
+          "LastModifiedDate": "2026-11-23T16:22:17.953Z"
         },
         {
           "VulnerabilityID": "CVE-2026-18374",
@@ -7793,24 +8085,27 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/08/27/6",
             "https://access.redhat.com/errata/RHSA-2026:79281",
-            "https://access.redhat.com/errata/RHSA-2026:84753",
             "https://access.redhat.com/security/cve/CVE-2026-18374",
             "https://bugzilla.redhat.com/2513603",
             "https://bugzilla.redhat.com/2513608",
             "https://bugzilla.redhat.com/2523249",
             "https://bugzilla.redhat.com/2523274",
             "https://bugzilla.redhat.com/2524870",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2513603",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2513608",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2523249",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2523274",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2524870",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2525256",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18374",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-19542",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6368",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6791",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77117",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-80489",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
             "https://errata.almalinux.org/9/ALSA-2026-79281.html",
-            "https://errata.rockylinux.org/RLSA-2026:84753",
+            "https://errata.rockylinux.org/RLSA-2026:79281",
             "https://linux.oracle.com/cve/CVE-2026-18374.html",
             "https://linux.oracle.com/errata/ELSA-2026-84753.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-18374",
@@ -7918,24 +8213,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/09/17/4",
-            "https://access.redhat.com/errata/RHSA-2026:84753",
             "https://access.redhat.com/errata/RHSA-2026:95618",
             "https://access.redhat.com/security/cve/CVE-2026-8674",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2536382",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2523274",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2524870",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2525256",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18374",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77117",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-80489",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-95618.html",
-            "https://errata.rockylinux.org/RLSA-2026:84753",
+            "https://errata.rockylinux.org/RLSA-2026:95618",
             "https://joshua.hu/fuzzing-glibc-libresolv",
             "https://linux.oracle.com/cve/CVE-2026-8674.html",
             "https://linux.oracle.com/errata/ELSA-2026-96087.html",
@@ -7996,20 +8290,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:98512",
-            "https://access.redhat.com/errata/RHSA-2026:98599",
             "https://access.redhat.com/security/cve/CVE-2026-86805",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-98512.html",
-            "https://errata.rockylinux.org/RLSA-2026:98599",
+            "https://errata.rockylinux.org/RLSA-2026:98512",
             "https://linux.oracle.com/cve/CVE-2026-86805.html",
-            "https://linux.oracle.com/errata/ELSA-2026-98512.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98599.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-86805",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34360",
             "https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2026-0022",
@@ -8064,20 +8359,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:98512",
-            "https://access.redhat.com/errata/RHSA-2026:98599",
             "https://access.redhat.com/security/cve/CVE-2026-95818",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-98512.html",
-            "https://errata.rockylinux.org/RLSA-2026:98599",
+            "https://errata.rockylinux.org/RLSA-2026:98512",
             "https://linux.oracle.com/cve/CVE-2026-95818.html",
-            "https://linux.oracle.com/errata/ELSA-2026-98512.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98599.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-95818",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34360",
             "https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2026-0023",
@@ -8141,6 +8437,294 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "LastModifiedDate": "2026-09-29T21:36:39.547Z"
         },
         {
+          "VulnerabilityID": "CVE-2026-100290",
+          "PkgID": "libc6@2.39-0ubuntu8.9",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "b9135ab4f9e63d33"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-100290",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:71b59e77e79f0babebd4a5bbfc738b038adfed90ab62674d3d79251338c9404c",
+          "Title": "glibc: glibc: Denial of Service via memory allocation failure during regular expression processing",
+          "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 to version 2.44 may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  The re_dfa_add_node (the NFA node table) and build_range_exp (bracket ranges) grow several arrays with consecutive realloc calls and store the new pointers only after all of them succeed.  When a later call fails, the pattern buffer keeps pointers to blocks that were already freed, and the error cleanup frees them again.  In regexec, the back-reference cache (match_ctx_add_entry) frees its array when a realloc fails but keeps the pointer, which is freed again on the error path.\n\nAn attacker does not need to supply a crafted regular expression: patterns large enough to grow these arrays are common.  The failure has to hit a specific allocation, though, so the issue can only be reached when the system is already under memory pressure.  An attacker who supplies the pattern or the subject string has little control over which allocation fails, so the expected impact is a crash of the process.  This issue affects all architectures and ABIs supported by the GNU C Library.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-415"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-100290",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-100290",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=31935",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34991",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0028",
+            "https://www.cve.org/CVERecord?id=CVE-2026-100290"
+          ],
+          "PublishedDate": "2026-11-11T16:17:24.667Z",
+          "LastModifiedDate": "2026-11-17T15:17:27.667Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-115819",
+          "PkgID": "libc6@2.39-0ubuntu8.9",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "b9135ab4f9e63d33"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115819",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:203c3c39286ed464261321011bfe8e2e98f7c51e838ce23ed652b2fad45d4dcf",
+          "Title": "glibc: glibc: Memory corruption via out-of-bounds write in wide scanf functions",
+          "Description": "Calling the wide scanf family of functions (swscanf, fwscanf, wscanf, vswscanf, vfwscanf and vwscanf) with a %s or %[ conversion without the 'l' length modifier in the GNU C Library version 2.2 to version 2.44 writes an extra null byte one past the end of the destination array when the converted multibyte string and its terminating null byte exactly fill that array.\n\nThese conversions store each wide input character into the caller's char array as a multibyte sequence.  The conversion ends with the sequence that returns to the initial shift state, which also stores the terminating null byte, and the functions then append a second null byte.  A destination sized for the converted string and one terminator, as the C standard requires the caller to provide, is therefore written one byte past its end.  The out-of-bounds byte is always a null byte, which may corrupt adjacent data or crash the process.  An attacker who supplies the input can trigger the overflow with a string whose converted length exactly fills the destination.\n\nThe narrow scanf functions, the %ls and %l[ conversions into a wchar_t array, and the 'a' and 'm' allocation modifiers are not affected, and storing a wide scanf conversion into a narrow char array is uncommon.  This issue affects all architectures and ABIs supported by the GNU C Library.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-193"
+          ],
+          "VendorSeverity": {
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+              "V3Score": 4.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-115819",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-115819",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34989",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0027",
+            "https://www.cve.org/CVERecord?id=CVE-2026-115819"
+          ],
+          "PublishedDate": "2026-11-11T16:17:24.98Z",
+          "LastModifiedDate": "2026-11-17T15:17:31.913Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121757",
+          "PkgID": "libc6@2.39-0ubuntu8.9",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "b9135ab4f9e63d33"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:bfee4a969495c0e2da804d3c308970b223320b8627a6367dfb064868916a7024",
+          "Title": "glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
+          "Description": "Converting crafted CP949 input to UTF-8 character encoding and ignoring invalid characters, in the GNU C Library version 2.1 or later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the CP949 decoder encounters an invalid input byte sequence like '\\xa2\\xe8' it ends up advancing the pointer tracking the read buffer position twice.  If //IGNORE is set on the destination encoding and this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the target iconv function needs to set //IGNORE on the destination of the conversion and the input and encoding needs to be attacker controlled.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-126"
+          ],
+          "VendorSeverity": {
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-121757",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-121757",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35016",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0029",
+            "https://www.cve.org/CVERecord?id=CVE-2026-121757",
+            "https://www.openwall.com/lists/oss-security/2026/11/17/32"
+          ],
+          "PublishedDate": "2026-11-17T23:17:45.723Z",
+          "LastModifiedDate": "2026-11-23T16:22:17.953Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121758",
+          "PkgID": "libc6@2.39-0ubuntu8.9",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "b9135ab4f9e63d33"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121758",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:b50bcd470003a0edbb8cd2be966d66dfb7132d50fbe1316bc3fbd559cc3885cc",
+          "Title": "glibc: glibc: Denial of Service via out-of-bounds read in ISO-2022-CN-EXT decoder",
+          "Description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-126"
+          ],
+          "VendorSeverity": {
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-121758",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-121758",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0030",
+            "https://www.cve.org/CVERecord?id=CVE-2026-121758",
+            "https://www.openwall.com/lists/oss-security/2026/11/17/32"
+          ],
+          "PublishedDate": "2026-11-17T23:17:45.85Z",
+          "LastModifiedDate": "2026-11-24T15:17:15.527Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124024",
+          "PkgID": "libc6@2.39-0ubuntu8.9",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "b9135ab4f9e63d33"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124024",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:f1718d72a5db2dfe1abb38a8ec5cd02c52e0613bdd5ac716afe6c069ee1d8392",
+          "Title": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
+          "Description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-126"
+          ],
+          "VendorSeverity": {
+            "ubuntu": 2
+          },
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0031",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124024",
+            "https://www.openwall.com/lists/oss-security/2026/11/17/32"
+          ],
+          "PublishedDate": "2026-11-17T23:17:46.107Z",
+          "LastModifiedDate": "2026-11-23T16:22:17.953Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-126765",
+          "PkgID": "libc6@2.39-0ubuntu8.9",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "b9135ab4f9e63d33"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-126765",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:58c9b176aed5007fdd197216a5e79cd0391354bf5dc9726dec613da0a7a67782",
+          "Title": "glibc: glibc: Denial of Service via double free in glob functions",
+          "Description": "The glob functions in the GNU C Library versions 2.44 and earlier may free the same heap block twice when a memory allocation fails while glob prepends the directory name to the names it matched.  The names already rewritten are freed, but their pointers stay in the result vector, and the error path frees them again with globfree.\n\nThe allocation must fail after at least one name has been rewritten, so the issue can only be reached when the process is already close to its memory limit, for example under an address space limit (RLIMIT_AS) or on a 32-bit system.  The attacker needs control to make the result large enough to make the program or service run out of memory, either by controlling the glob pattern and having knowledge of the filesystem layout or through other means.  This issue affects all architectures and ABIs supported by the GNU C Library.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-415"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/11/19/9",
+            "https://access.redhat.com/security/cve/CVE-2026-126765",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-126765",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34993",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0032",
+            "https://sourceware.org/pipermail/libc-alpha/2026-November/182067.html",
+            "https://www.cve.org/CVERecord?id=CVE-2026-126765",
+            "https://www.openwall.com/lists/oss-security/2026/11/19/9"
+          ],
+          "PublishedDate": "2026-11-19T19:17:19.113Z",
+          "LastModifiedDate": "2026-11-23T16:22:17.953Z"
+        },
+        {
           "VulnerabilityID": "CVE-2026-18374",
           "PkgID": "libc6@2.39-0ubuntu8.9",
           "PkgName": "libc6",
@@ -8185,24 +8769,27 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/08/27/6",
             "https://access.redhat.com/errata/RHSA-2026:79281",
-            "https://access.redhat.com/errata/RHSA-2026:84753",
             "https://access.redhat.com/security/cve/CVE-2026-18374",
             "https://bugzilla.redhat.com/2513603",
             "https://bugzilla.redhat.com/2513608",
             "https://bugzilla.redhat.com/2523249",
             "https://bugzilla.redhat.com/2523274",
             "https://bugzilla.redhat.com/2524870",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2513603",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2513608",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2523249",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2523274",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2524870",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2525256",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18374",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-19542",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6368",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6791",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77117",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-80489",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
             "https://errata.almalinux.org/9/ALSA-2026-79281.html",
-            "https://errata.rockylinux.org/RLSA-2026:84753",
+            "https://errata.rockylinux.org/RLSA-2026:79281",
             "https://linux.oracle.com/cve/CVE-2026-18374.html",
             "https://linux.oracle.com/errata/ELSA-2026-84753.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-18374",
@@ -8310,24 +8897,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/09/17/4",
-            "https://access.redhat.com/errata/RHSA-2026:84753",
             "https://access.redhat.com/errata/RHSA-2026:95618",
             "https://access.redhat.com/security/cve/CVE-2026-8674",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2536382",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2523274",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2524870",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2525256",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18374",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77117",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-80489",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-95618.html",
-            "https://errata.rockylinux.org/RLSA-2026:84753",
+            "https://errata.rockylinux.org/RLSA-2026:95618",
             "https://joshua.hu/fuzzing-glibc-libresolv",
             "https://linux.oracle.com/cve/CVE-2026-8674.html",
             "https://linux.oracle.com/errata/ELSA-2026-96087.html",
@@ -8388,20 +8974,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:98512",
-            "https://access.redhat.com/errata/RHSA-2026:98599",
             "https://access.redhat.com/security/cve/CVE-2026-86805",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-98512.html",
-            "https://errata.rockylinux.org/RLSA-2026:98599",
+            "https://errata.rockylinux.org/RLSA-2026:98512",
             "https://linux.oracle.com/cve/CVE-2026-86805.html",
-            "https://linux.oracle.com/errata/ELSA-2026-98512.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98599.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-86805",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34360",
             "https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2026-0022",
@@ -8456,20 +9043,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:98512",
-            "https://access.redhat.com/errata/RHSA-2026:98599",
             "https://access.redhat.com/security/cve/CVE-2026-95818",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-98512.html",
-            "https://errata.rockylinux.org/RLSA-2026:98599",
+            "https://errata.rockylinux.org/RLSA-2026:98512",
             "https://linux.oracle.com/cve/CVE-2026-95818.html",
-            "https://linux.oracle.com/errata/ELSA-2026-98512.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98599.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-95818",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34360",
             "https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2026-0023",
@@ -8531,6 +9119,90 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "PublishedDate": "2026-09-28T16:17:18.55Z",
           "LastModifiedDate": "2026-09-29T21:36:39.547Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-127039",
+          "PkgID": "libgnutls30t64@3.8.3-1.1ubuntu3.6",
+          "PkgName": "libgnutls30t64",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libgnutls30t64@3.8.3-1.1ubuntu3.6?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "37e5b3a0887ccaed"
+          },
+          "InstalledVersion": "3.8.3-1.1ubuntu3.6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-127039",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:dbb67bdff43f87dba495b49b5edca54887633442f705ec28f78cb766f47d15cf",
+          "Title": "The certificate authentication info handling in gnutls from 2.5.9 up t ...",
+          "Description": "The certificate authentication info handling in gnutls from 2.5.9 up to 3.8.13 does not reset the certificate count and list pointer when re-allocation of raw_certificate_list fails, which allows remote attackers to cause a denial of service for a peer under heap pressure.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-476"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "ubuntu": 2
+          },
+          "References": [
+            "https://gitlab.com/gnutls/gnutls/-/work_items/1863",
+            "https://gnutls.org/security-new.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-127039",
+            "https://www.cve.org/CVERecord?id=CVE-2026-127039",
+            "https://www.openwall.com/lists/oss-security/2026/11/19/3"
+          ],
+          "PublishedDate": "2026-11-19T00:17:41.443Z",
+          "LastModifiedDate": "2026-11-23T16:06:05.54Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-127040",
+          "PkgID": "libgnutls30t64@3.8.3-1.1ubuntu3.6",
+          "PkgName": "libgnutls30t64",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libgnutls30t64@3.8.3-1.1ubuntu3.6?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "37e5b3a0887ccaed"
+          },
+          "InstalledVersion": "3.8.3-1.1ubuntu3.6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-127040",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:b351813a158ea161251987fe7bd50221dbfd6a129327b0a1a1d2c38b5452a7d9",
+          "Title": "The RSA-PSK ClientKeyExchange handler in gnutls before 3.8.14 does not ...",
+          "Description": "The RSA-PSK ClientKeyExchange handler in gnutls before 3.8.14 does not return after detecting a memory allocation failure when copying the PSK username, which allows remote attackers to cause a denial of service for a peer under heap pressure.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-476"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "ubuntu": 2
+          },
+          "References": [
+            "https://gitlab.com/gnutls/gnutls/-/work_items/1868",
+            "https://gnutls.org/security-new.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-127040",
+            "https://www.cve.org/CVERecord?id=CVE-2026-127040",
+            "https://www.openwall.com/lists/oss-security/2026/11/19/3"
+          ],
+          "PublishedDate": "2026-11-19T00:17:41.597Z",
+          "LastModifiedDate": "2026-11-23T16:06:05.54Z"
         },
         {
           "VulnerabilityID": "CVE-2026-67693",
@@ -8608,6 +9280,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-297"
           ],
           "VendorSeverity": {
+            "azure": 3,
             "redhat": 2,
             "ubuntu": 2
           },
@@ -8653,6 +9326,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-295"
           ],
           "VendorSeverity": {
+            "azure": 2,
             "redhat": 2,
             "ubuntu": 2
           },
@@ -8699,6 +9373,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-400"
           ],
           "VendorSeverity": {
+            "azure": 3,
             "redhat": 2,
             "ubuntu": 2
           },
@@ -8752,6 +9427,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-295"
           ],
           "VendorSeverity": {
+            "azure": 1,
             "redhat": 2,
             "ubuntu": 2
           },
@@ -8777,7 +9453,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "f3062629ea8827a3"
           },
           "InstalledVersion": "2.39.3-9ubuntu6.6",
-          "Status": "affected",
+          "FixedVersion": "2.39.3-9ubuntu6.7",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -8846,6 +9523,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://linux.oracle.com/cve/CVE-2026-76642.html",
             "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+            "https://ubuntu.com/security/notices/USN-9444-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-76642",
             "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
           ],
@@ -8885,19 +9563,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "alma": 3,
             "amazon": 3,
             "azure": 3,
+            "julia": 3,
             "oracle-oval": 3,
             "redhat": 3,
             "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:L",
+              "V3Score": 7.6
+            },
             "redhat": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:L",
               "V3Score": 7.6
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-103111",
             "https://bugzilla.redhat.com/2528993",
@@ -8923,8 +9605,9 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-r9hj-j2rw-4q3m",
+            "https://github.com/advisories/GHSA-mq4r-p73m-gphj",
             "https://linux.oracle.com/cve/CVE-2026-103111.html",
             "https://linux.oracle.com/errata/ELSA-2026-95371.html",
             "https://lists.debian.org/debian-lts-announce/2026/10/msg00008.html",
@@ -8969,12 +9652,17 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "amazon": 3,
             "azure": 3,
             "bottlerocket": 2,
+            "julia": 3,
             "oracle-oval": 3,
             "redhat": 3,
             "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
+              "V3Score": 8.2
+            },
             "redhat": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
               "V3Score": 8.2
@@ -8983,7 +9671,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86145",
             "http://www.openwall.com/lists/oss-security/2026/09/05/3",
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-86145",
             "https://bugzilla.redhat.com/2528993",
@@ -9009,9 +9696,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-3r4p-g7gg-ppmf",
+            "https://github.com/advisories/GHSA-hmq6-c24m-v98g",
             "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/17.1.0/BRSA-xqvt0yt0g9rb.toml",
             "https://github.com/bottlerocket-os/bottlerocket/security/advisories/GHSA-3r4p-g7gg-ppmf",
             "https://linux.oracle.com/cve/CVE-2026-86145.html",
@@ -9056,6 +9744,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "alma": 3,
             "amazon": 3,
             "azure": 1,
+            "julia": 2,
             "nvd": 2,
             "oracle-oval": 3,
             "redhat": 1,
@@ -9063,6 +9752,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            },
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
               "V3Score": 5.9
@@ -9073,7 +9766,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-89156",
             "https://bugzilla.redhat.com/2528993",
@@ -9099,9 +9791,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-2p8c-ff85-vh9x",
+            "https://github.com/advisories/GHSA-p3mm-8g7f-gg7r",
             "https://linux.oracle.com/cve/CVE-2026-89156.html",
             "https://linux.oracle.com/errata/ELSA-2026-81532.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-89156",
@@ -9143,6 +9836,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "VendorSeverity": {
             "alma": 3,
             "azure": 2,
+            "julia": 3,
             "nvd": 3,
             "oracle-oval": 3,
             "photon": 3,
@@ -9151,6 +9845,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
+              "V3Score": 7.4
+            },
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
               "V3Score": 7.4
@@ -9161,7 +9859,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-89157",
             "https://bugzilla.redhat.com/2528993",
@@ -9187,9 +9884,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-q8g2-wprr-34m9",
+            "https://github.com/advisories/GHSA-797w-fgfq-r75v",
             "https://linux.oracle.com/cve/CVE-2026-89157.html",
             "https://linux.oracle.com/errata/ELSA-2026-81613.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-89157",
@@ -9231,6 +9929,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "VendorSeverity": {
             "alma": 3,
             "azure": 2,
+            "julia": 2,
             "nvd": 2,
             "oracle-oval": 3,
             "redhat": 2,
@@ -9238,6 +9937,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:L",
+              "V3Score": 6.5
+            },
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:L",
               "V3Score": 6.5
@@ -9248,7 +9951,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-89158",
             "https://bugzilla.redhat.com/2528993",
@@ -9274,9 +9976,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-fmgr-6ggq-9859",
+            "https://github.com/advisories/GHSA-9v67-x694-f2jr",
             "https://linux.oracle.com/cve/CVE-2026-89158.html",
             "https://linux.oracle.com/errata/ELSA-2026-81613.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-89158",
@@ -9319,6 +10022,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "alma": 3,
             "amazon": 3,
             "azure": 1,
+            "julia": 2,
             "nvd": 2,
             "oracle-oval": 3,
             "redhat": 1,
@@ -9326,6 +10030,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
+              "V3Score": 6.5
+            },
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
               "V3Score": 6.5
@@ -9336,7 +10044,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-89160",
             "https://bugzilla.redhat.com/2528993",
@@ -9362,9 +10069,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-9qww-pwc4-77qq",
+            "https://github.com/advisories/GHSA-cv45-8fc2-7w58",
             "https://linux.oracle.com/cve/CVE-2026-89160.html",
             "https://linux.oracle.com/errata/ELSA-2026-81532.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-89160",
@@ -9406,6 +10114,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "VendorSeverity": {
             "alma": 3,
             "amazon": 3,
+            "julia": 3,
             "nvd": 3,
             "oracle-oval": 3,
             "photon": 3,
@@ -9414,6 +10123,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            },
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
               "V3Score": 7.8
@@ -9424,7 +10137,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-89161",
             "https://bugzilla.redhat.com/2528993",
@@ -9450,10 +10162,11 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/commit/1dcd0cf42a6a7cb62cc9a7c024196733abcfda95%20%28pcre2-10.48-RC1%29",
             "https://github.com/PCRE2Project/pcre2/pull/937",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
+            "https://github.com/advisories/GHSA-7g92-94jm-fx5f",
             "https://linux.oracle.com/cve/CVE-2026-89161.html",
             "https://linux.oracle.com/errata/ELSA-2026-84799.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-89161",
@@ -9472,7 +10185,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "32335d53e4c75c7c"
           },
           "InstalledVersion": "2.39.3-9ubuntu6.6",
-          "Status": "affected",
+          "FixedVersion": "2.39.3-9ubuntu6.7",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -9541,11 +10255,249 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://linux.oracle.com/cve/CVE-2026-76642.html",
             "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+            "https://ubuntu.com/security/notices/USN-9444-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-76642",
             "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
           ],
           "PublishedDate": "2026-09-03T13:06:08.44Z",
           "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107493",
+          "PkgID": "libssl3t64@3.0.13-0ubuntu3.16",
+          "PkgName": "libssl3t64",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.16?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "8c7df7e7a607f4eb"
+          },
+          "InstalledVersion": "3.0.13-0ubuntu3.16",
+          "FixedVersion": "3.0.13-0ubuntu3.18",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:b3152a9a3b0927f645b3482dd182266298d9100645efe490ca211a71af6adf6e",
+          "Title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex",
+          "Description": "Issue summary: When an application passes a stack to\nPEM_X509_INFO_read_bio_ex() to add entries to, and reading fails,\nOpenSSL frees every entry in the stack, both the old ones and any new\nones, but leaves them in the stack.\n\nImpact summary: An application that passes an existing stack to\nPEM_X509_INFO_read_bio_ex() and keeps using it after a failed read may\nuse memory that was already freed. This can cause a crash or, in\nprinciple, memory corruption. Malformed PEM data can make the read fail,\nbut only applications that pass an existing stack are affected, and\nOpenSSL itself does not do this.\n\nCWE: CWE-416: Use After Free\n\nDescription: PEM_X509_INFO_read_bio_ex() reads certificates, CRLs and\nprivate keys from PEM data and adds them to a stack of X509_INFO\nstructures. If the application passes a stack that is not NULL, the\nfunction adds the new entries to it and must leave the entries that are\nalready there unchanged.\n\nIf reading fails, the function frees every entry in the stack. This\nincludes the entries that were there before the call, and the entries\nadded by the call. It does not remove these entries from the stack, so\nthe stack keeps pointers to freed memory. The failure can happen at any\npoint, even before any entry was added. A PEM item with invalid content\nis enough.  This also happens if the stack was empty: entries added\nbefore the failure are freed but stay in the stack.\n\nAn application that then reads or frees the stack will use memory that\nwas already freed. This can crash the application or, in principle,\ncorrupt memory.\n\nOnly applications that pass a stack that is not NULL are affected.\nOpenSSL itself never does this. Its own callers, including the code that\nTLS uses to load CA certificates, always pass NULL. When the stack is\nNULL, the function frees only the entries that it created itself, which\nis safe. We expect that very few applications pass an existing stack. An\nattacker can make the read fail with malformed PEM data, but cannot make\nan application pass an existing stack.\n\nThe same problem affects PEM_X509_INFO_read_bio(), PEM_X509_INFO_read()\nand PEM_X509_INFO_read_ex(), which use the same code. OpenSSL 1.1.1 and\n1.0.2 have only the first two of these functions.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-416"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "julia": 3,
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+              "V3Score": 7.7
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-107493",
+            "https://github.com/advisories/GHSA-jvvm-vvmf-jf3r",
+            "https://github.com/openssl/openssl/commit/0486dfadfec558e1808f59d35a8d79e541c4e7d7",
+            "https://github.com/openssl/openssl/commit/c57a5ccf0c060755b5494a6870922b7c6cdd7dd8",
+            "https://github.com/openssl/openssl/commit/c8f6d04f8e6d40b1bf83334e4a2ec9daf5943a3d",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-107493",
+            "https://openssl-library.org/news/secadv/20261117.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-107493"
+          ],
+          "PublishedDate": "2026-11-17T09:17:25.87Z",
+          "LastModifiedDate": "2026-11-17T22:17:20.83Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107496",
+          "PkgID": "libssl3t64@3.0.13-0ubuntu3.16",
+          "PkgName": "libssl3t64",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.16?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "8c7df7e7a607f4eb"
+          },
+          "InstalledVersion": "3.0.13-0ubuntu3.16",
+          "FixedVersion": "3.0.13-0ubuntu3.18",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107496",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:e625cb798483bc212b32bec1c023401b7810dfa1cb9df04848caf5e33deb0618",
+          "Title": "openssl: openssl: Denial of Service via crafted EC certificate in CMS encryption",
+          "Description": "Issue summary: Encrypting a CMS message to an EC certificate whose group order\nis 1 may cause CMS_encrypt() or CMS_encrypt_ex() to loop indefinitely.\n\nImpact summary: An attacker able to supply the recipient certificate to an\napplication performing CMS encryption can cause that application to loop\nindefinitely, consuming CPU and resulting in Denial of Service.\n\nCWE: CWE-835: Loop with Unreachable Exit Condition ('Infinite Loop')\n\nDescription: CMS_encrypt() and CMS_encrypt_ex() encrypt a message to one or\nmore recipient certificates and, for an EC recipient, generate an ephemeral\nkey in the recipient's group. If the certificate declares a group order of 1,\nrandom scalar generation can only produce zero. The key generation routine\nthen retries without limit while waiting for a nonzero private scalar, so the\ncall never returns.\n\nThe OpenSSL TLS and QUIC implementations do not use this path. An application\nis exposed only if it calls CMS_encrypt() or CMS_encrypt_ex() with a recipient\ncertificate whose EC parameters are attacker-controlled. Certificates with\nnormal EC group orders do not trigger the loop.\n\nOpenSSL 4.0 and later reject unknown explicit EC groups in default builds.\nThese versions are affected only when configured with the\nenable-ec_explicit_curves option.\n\nThe result is a hang that consumes a CPU core until the process is\ninterrupted, a Denial of Service. The severity is Low because the attacker\nmust supply the recipient certificate and the application must choose to\nencrypt to it; ordinary CMS encryption to trusted recipients is unaffected.\n\nThe fix makes EC key generation fail when the group has no valid nonzero\nprivate scalar, instead of retrying indefinitely.\n\nFIPS impact: no\nThe FIPS modules in 4.1, 4.0, 3.5 and 3.0 are not affected. The FIPS provider\ndoes not support arbitrary explicit EC domain parameters, so an order-1 group\nis rejected during key import before the vulnerable key generation path is\nreached.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-835"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "julia": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-107496",
+            "https://github.com/advisories/GHSA-vv67-6crp-mvmp",
+            "https://github.com/openssl/openssl/commit/36e15b618decdff1b116eead6747718e6e729ad2",
+            "https://github.com/openssl/openssl/commit/a0051cfe699bf5a047bc1c4faef65f80f7987366",
+            "https://github.com/openssl/openssl/commit/a8531368ddb1f86d2a2782a8b693926bb67b59e7",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-107496",
+            "https://openssl-library.org/news/secadv/20261110.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-107496"
+          ],
+          "PublishedDate": "2026-11-10T19:18:02.583Z",
+          "LastModifiedDate": "2026-11-16T19:17:24.6Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121482",
+          "PkgID": "libssl3t64@3.0.13-0ubuntu3.16",
+          "PkgName": "libssl3t64",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.16?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "8c7df7e7a607f4eb"
+          },
+          "InstalledVersion": "3.0.13-0ubuntu3.16",
+          "FixedVersion": "3.0.13-0ubuntu3.18",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121482",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:1aa86226280357884f6b32fdbe2375d06fad8f205fe4b51d30ad5ed171306aaa",
+          "Title": "openssl: openssl: Denial of Service via crafted CMS or PKCS#7 SignedData message",
+          "Description": "Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData\nmessage with CRL checking enabled may consume excessive CPU time, growing with\nthe square of the message size.\n\nImpact summary: An attacker who can submit a CMS or PKCS#7 SignedData message\nto an application that verifies it with CRL checking enabled can occupy a CPU\ncore for seconds to minutes, causing Denial of Service. Applications that\nleave CRL checking disabled are not affected.\n\nCWE: CWE-407: Inefficient Algorithmic Complexity\n\nDescription: With CRL checking enabled, OpenSSL compares each CRL distribution\npoint of a certificate against the issuing distribution point of every\ncandidate CRL. For a nameRelativeToCRLIssuer distribution point, the full name\nis the CRL issuer name with the relative name appended. Since the change that\ndeferred this computation, crl_crldp_check() rebuilds that full name for each\ncandidate CRL and frees it again.\n\nCMS_verify() and PKCS7_verify() take both the distribution points and the\ncandidate CRLs from the message, and this scoring runs before any signature is\nchecked. An application is exposed only if it sets X509_V_FLAG_CRL_CHECK on\nthe store and does not pass CMS_NOCRL or PKCS7_NOCRL; CRL checking is off by\ndefault. In TLS the CRLs come from the local store, so a peer controls only\nthe distribution point count.\n\nThe cost grows with the product of the distribution point count, the CRL count\nand the issuer name length, all chosen by the message author; a few hundred\nkilobytes can occupy a CPU core for tens of seconds. Verification still fails\nas it should, with no crash, no incorrect result and no memory growth.\nRequiring CRL checking is what limits the severity.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-407",
+            "CWE-400"
+          ],
+          "VendorSeverity": {
+            "julia": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-121482",
+            "https://github.com/advisories/GHSA-frqh-hqg8-j36v",
+            "https://github.com/openssl/openssl/commit/14a9f9ad6e8a17437fb75545f33e4fc56e9d41f6",
+            "https://github.com/openssl/openssl/commit/468c287cf451a834b370b69ab321b8ffdfac23aa",
+            "https://github.com/openssl/openssl/commit/c37874e29c43e86f5ed94d02275f1c31cf68afb3",
+            "https://github.com/openssl/openssl/pull/33546",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-121482",
+            "https://openssl-library.org/news/secadv/20261124.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-121482"
+          ],
+          "PublishedDate": "2026-11-18T12:17:04.423Z",
+          "LastModifiedDate": "2026-11-24T12:17:17.953Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-84786",
+          "PkgID": "libssl3t64@3.0.13-0ubuntu3.16",
+          "PkgName": "libssl3t64",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.16?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "8c7df7e7a607f4eb"
+          },
+          "InstalledVersion": "3.0.13-0ubuntu3.16",
+          "FixedVersion": "3.0.13-0ubuntu3.18",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84786",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:55b6c4563661c0df81719fd1eda81ae2a8cf71750666497898b26965ed74e249",
+          "Title": "openssl: OpenSSL: Denial of Service via NULL pointer dereference during DANE TLSA record processing",
+          "Description": "Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL\npointer when processing an unusual combination of certificate and TLSA\nrecords.\n\nImpact summary: The impact is limited to a client crash (potential Denial\nof Service).\n\nCWE: CWE-476: NULL Pointer Dereference\n\nDescription: A DANE-enabled TLS client that supports TLSA records with at\nleast one of the PKIX-TA(0) or PKIX-EE(1) usages alongside the DANE-TA(2)\nusage may crash by dereferencing a NULL pointer if the server claims a trusted\nCA's certificate to be its end-entity certificate and has an unusual mix of\nassociated TLSA records.\n\nDANE SMTP clients should not be affected since only the\nDANE-TA(2) and DANE-EE(3) TLSA record usages are specified applicable\nin SMTP.  For example, the Postfix MTA is not affected, while the Exim\nMTA does not at present use OpenSSL's DANE implementation.\n\nUse of DANE in validation of RFC7250 raw public keys (RPKs) is also\nunaffected, as these only use DANE-EE(3) TLSA records.\n\nOnly applications that support combining the DANE PKI with a traditional PKI\nare potentially affected.  A DANE-enabled browser or similar, that uses\nOpenSSL's DANE API could be affected.\n\nFIPS impact: no\nThe DANE API is outside the FIPS module boundary.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-476"
+          ],
+          "VendorSeverity": {
+            "julia": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-84786",
+            "https://github.com/advisories/GHSA-fwhc-6r4g-7gqw",
+            "https://github.com/openssl/openssl/commit/1ad851363d5b8588b0d40edcc045fd633e93f0c2",
+            "https://github.com/openssl/openssl/commit/a7e57082ccb27330a42f5f116a4e125b13bdcfef",
+            "https://github.com/openssl/openssl/commit/fecc9ee387f3be48afdaced3aeef243dc1566aab",
+            "https://github.com/openssl/openssl/pull/33634",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-84786",
+            "https://openssl-library.org/news/secadv/20261124.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-84786"
+          ],
+          "PublishedDate": "2026-11-18T12:17:23.473Z",
+          "LastModifiedDate": "2026-11-24T12:17:26.13Z"
         },
         {
           "VulnerabilityID": "CVE-2026-121876",
@@ -9579,6 +10531,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "alma": 3,
             "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -9629,8 +10582,83 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2562676",
             "https://bugzilla.redhat.com/2565278",
             "https://bugzilla.redhat.com/2570103",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2507051",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2507085",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2507186",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2507795",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2513211",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516250",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516417",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516430",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516437",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516869",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516878",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516915",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521501",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2532164",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2532446",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2532454",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2532459",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536267",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536280",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536295",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536521",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540179",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540228",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540337",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540363",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540411",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540491",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540541",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2541010",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2546355",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2546490",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2555002",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2558210",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2559696",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2562676",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2565278",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570103",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121876",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-64313",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-64458",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-64491",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-64549",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-68148",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72053",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72084",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72220",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72242",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72499",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72500",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74316",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74637",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89545",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89700",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89708",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89713",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-90102",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-90255",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-90347",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-92495",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93221",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93224",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93250",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93283",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93800",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93813",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97415",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97528",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-98232",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-98281",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-98549",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99064",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99167",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99227",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99288",
             "https://errata.almalinux.org/10/ALSA-2026-102168.html",
+            "https://errata.rockylinux.org/RLSA-2026:102168",
             "https://linux.oracle.com/cve/CVE-2026-121876.html",
             "https://linux.oracle.com/errata/ELSA-2026-102168.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-121876",
@@ -9724,6 +10752,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "alma": 3,
             "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -9774,8 +10803,83 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2562676",
             "https://bugzilla.redhat.com/2565278",
             "https://bugzilla.redhat.com/2570103",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2507051",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2507085",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2507186",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2507795",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2513211",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516250",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516417",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516430",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516437",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516869",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516878",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2516915",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521501",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2532164",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2532446",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2532454",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2532459",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536267",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536280",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536295",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536521",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540179",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540228",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540337",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540363",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540411",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540491",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2540541",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2541010",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2546355",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2546490",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2555002",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2558210",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2559696",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2562676",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2565278",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570103",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121876",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-64313",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-64458",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-64491",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-64549",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-68148",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72053",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72084",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72220",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72242",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72499",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72500",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74316",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74637",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89545",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89700",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89708",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89713",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-90102",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-90255",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-90347",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-92495",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93221",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93224",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93250",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93283",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93800",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93813",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97415",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97528",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-98232",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-98281",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-98549",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99064",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99167",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99227",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99288",
             "https://errata.almalinux.org/10/ALSA-2026-102168.html",
+            "https://errata.rockylinux.org/RLSA-2026:102168",
             "https://linux.oracle.com/cve/CVE-2026-121876.html",
             "https://linux.oracle.com/errata/ELSA-2026-102168.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-121876",
@@ -9846,7 +10950,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "1c4012551c66fb27"
           },
           "InstalledVersion": "2.39.3-9ubuntu6.6",
-          "Status": "affected",
+          "FixedVersion": "2.39.3-9ubuntu6.7",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -9915,11 +11020,61 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://linux.oracle.com/cve/CVE-2026-76642.html",
             "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+            "https://ubuntu.com/security/notices/USN-9444-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-76642",
             "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
           ],
           "PublishedDate": "2026-09-03T13:06:08.44Z",
           "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124851",
+          "PkgID": "libzstd1@1.5.5+dfsg2-2build1.1",
+          "PkgName": "libzstd1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libzstd1@1.5.5%2Bdfsg2-2build1.1?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "8fcf5a6c77134390"
+          },
+          "InstalledVersion": "1.5.5+dfsg2-2build1.1",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114",
+            "DiffID": "sha256:123a078714d5ea9382d4d9f550753aefce8b34ec5ae11ae8273038d3bcbb943f"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124851",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:8885b08afcfd0e9b6b21b3cd6870b3835b59b044e80e6690b96130135ecde5ed",
+          "Title": "zstd: Zstandard Information Disclosure via Uninitialized Buffer",
+          "Description": "An information disclosure vulnerability in Zstandard versions 1.5.1 through 1.5.7 allows specially crafted compressed data to expose the contents of an internal buffer through decompressed output. The buffer is 64 KiB in the default configuration and may contain uninitialized memory or literals from earlier decompressions performed using the same decompression context. An attacker who can submit compressed data and observe the resulting output can recover the buffer's contents.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-226"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/11/24/1",
+            "https://access.redhat.com/security/cve/CVE-2026-124851",
+            "https://lists.debian.org/debian-lts-announce/2026/11/msg00073.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124851",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124851",
+            "https://www.facebook.com/security/advisories/cve-2026-124851"
+          ],
+          "PublishedDate": "2026-11-24T00:17:28.767Z",
+          "LastModifiedDate": "2026-11-30T15:17:15.763Z"
         },
         {
           "VulnerabilityID": "CVE-2024-56433",
@@ -9964,7 +11119,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2025:20145",
             "https://access.redhat.com/errata/RHSA-2025:20559",
             "https://access.redhat.com/security/cve/CVE-2024-56433",
             "https://bugzilla.redhat.com/2334165",
@@ -9973,7 +11127,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-56433",
             "https://errata.almalinux.org/9/ALSA-2025-20559.html",
-            "https://errata.rockylinux.org/RLSA-2025:20145",
+            "https://errata.rockylinux.org/RLSA-2025:20559",
             "https://github.com/shadow-maint/shadow/blob/e2512d5741d4a44bdd81a8c2d0029b6222728cf0/etc/login.defs#L238-L241",
             "https://github.com/shadow-maint/shadow/issues/1157",
             "https://github.com/shadow-maint/shadow/releases/tag/4.4",
@@ -9994,7 +11148,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "9603588e749b2bda"
           },
           "InstalledVersion": "2.39.3-9ubuntu6.6",
-          "Status": "affected",
+          "FixedVersion": "2.39.3-9ubuntu6.7",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -10063,6 +11218,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://linux.oracle.com/cve/CVE-2026-76642.html",
             "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+            "https://ubuntu.com/security/notices/USN-9444-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-76642",
             "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
           ],
@@ -10112,7 +11268,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2025:20145",
             "https://access.redhat.com/errata/RHSA-2025:20559",
             "https://access.redhat.com/security/cve/CVE-2024-56433",
             "https://bugzilla.redhat.com/2334165",
@@ -10121,7 +11276,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-56433",
             "https://errata.almalinux.org/9/ALSA-2025-20559.html",
-            "https://errata.rockylinux.org/RLSA-2025:20145",
+            "https://errata.rockylinux.org/RLSA-2025:20559",
             "https://github.com/shadow-maint/shadow/blob/e2512d5741d4a44bdd81a8c2d0029b6222728cf0/etc/login.defs#L238-L241",
             "https://github.com/shadow-maint/shadow/issues/1157",
             "https://github.com/shadow-maint/shadow/releases/tag/4.4",
@@ -10245,7 +11400,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18508",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5704",
             "https://errata.almalinux.org/9/ALSA-2026-61581.html",
-            "https://errata.rockylinux.org/RLSA-2026:61586",
+            "https://errata.rockylinux.org/RLSA-2026:61581",
             "https://linux.oracle.com/cve/CVE-2026-18477.html",
             "https://linux.oracle.com/errata/ELSA-2026-70390.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-18477",
@@ -10284,12 +11439,17 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "julia": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+              "V3Score": 4.4
+            },
             "redhat": {
               "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
               "V3Score": 4.4
@@ -10314,7 +11474,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18508",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5704",
             "https://errata.almalinux.org/9/ALSA-2026-61581.html",
-            "https://errata.rockylinux.org/RLSA-2026:61586",
+            "https://errata.rockylinux.org/RLSA-2026:61581",
             "https://linux.oracle.com/cve/CVE-2026-18508.html",
             "https://linux.oracle.com/errata/ELSA-2026-70390.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-18508",
@@ -10332,7 +11492,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "28aaa6a6caae4fd1"
           },
           "InstalledVersion": "2.39.3-9ubuntu6.6",
-          "Status": "affected",
+          "FixedVersion": "2.39.3-9ubuntu6.7",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -10401,6 +11562,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://linux.oracle.com/cve/CVE-2026-76642.html",
             "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+            "https://ubuntu.com/security/notices/USN-9444-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-76642",
             "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
           ],
@@ -10438,10 +11600,18 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "azure": 3,
+            "julia": 3,
+            "photon": 3,
             "redhat": 3,
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
+              "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N",
+              "V3Score": 7.4,
+              "V40Score": 8.3
+            },
             "redhat": {
               "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
               "V3Score": 8.1
@@ -10450,8 +11620,10 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/security/cve/CVE-2026-85091",
             "https://gist.github.com/thesmartshadow/e0b9481792afb7c31e86fee1ff084490",
+            "https://github.com/advisories/GHSA-g5fp-32jq-cfw2",
             "https://github.com/madler/zlib",
             "https://github.com/madler/zlib/blob/v1.3.2/gzwrite.c#L393",
+            "https://github.com/madler/zlib/blob/v1.4/ChangeLog",
             "https://github.com/madler/zlib/commit/df84af25dc1942490e1d1c899a07619152a46148",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-85091",
             "https://ubuntu.com/security/notices/USN-8954-1",
@@ -11225,7 +12397,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-407"
           ],
           "VendorSeverity": {
-            "amazon": 3,
+            "amazon": 2,
             "azure": 2,
             "redhat": 3
           },
@@ -11280,7 +12452,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-79"
           ],
           "VendorSeverity": {
-            "amazon": 3,
+            "amazon": 2,
             "azure": 2,
             "redhat": 2
           },
@@ -11356,26 +12528,13 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/10/20/29",
             "https://access.redhat.com/errata/RHSA-2026:98539",
-            "https://access.redhat.com/errata/RHSA-2026:98610",
             "https://access.redhat.com/security/cve/CVE-2026-111943",
             "https://bugzilla.redhat.com/2556068",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98539.html",
-            "https://errata.rockylinux.org/RLSA-2026:98610",
+            "https://errata.rockylinux.org/RLSA-2026:98539",
             "https://github.com/golang/go/issues/82345",
             "https://go.dev/cl/851047",
             "https://go.dev/issue/82345",
@@ -11424,7 +12583,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
-            "amazon": 2,
+            "amazon": 3,
             "bitnami": 2,
             "oracle-oval": 2,
             "photon": 2,
@@ -11443,7 +12602,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102586",
-            "https://access.redhat.com/errata/RHSA-2026:102587",
             "https://access.redhat.com/security/cve/CVE-2026-97054",
             "https://bugzilla.redhat.com/2571442",
             "https://bugzilla.redhat.com/2571443",
@@ -11483,7 +12641,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97043",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97054",
             "https://errata.almalinux.org/9/ALSA-2026-102586.html",
-            "https://errata.rockylinux.org/RLSA-2026:102587",
+            "https://errata.rockylinux.org/RLSA-2026:102586",
             "https://go.dev/cl/862185",
             "https://go.dev/issue/82563",
             "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM",
