@@ -3,7 +3,7 @@
   "tag": "latest",
   "digest": "sha256:3234719755931153fe29d3adc45c86a37bf5e7b96763fb8a43f1fc76ac74adde",
   "image_reference": "ghcr.io/cloudification-io/openstack-exporter@sha256:3234719755931153fe29d3adc45c86a37bf5e7b96763fb8a43f1fc76ac74adde",
-  "generated_at": "2026-12-04T12:43:30.343064+00:00",
+  "generated_at": "2026-12-07T10:42:22.671550+00:00",
   "report": "index.html",
   "critical_vulnerabilities": 0
 }
