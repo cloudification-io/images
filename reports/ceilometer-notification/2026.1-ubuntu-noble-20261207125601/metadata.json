@@ -1,0 +1,9 @@
+{
+  "image": "ceilometer-notification",
+  "tag": "2026.1-ubuntu-noble-20261207125601",
+  "digest": "sha256:c46be72e74c72b253586788be7289e7d10e26aa75d7b71be69e619b90818b3f5",
+  "image_reference": "ghcr.io/cloudification-io/ceilometer-notification@sha256:c46be72e74c72b253586788be7289e7d10e26aa75d7b71be69e619b90818b3f5",
+  "generated_at": "2026-12-07T12:57:28.960898+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}
