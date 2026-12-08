@@ -1,0 +1,9 @@
+{
+  "image": "horizon",
+  "tag": "2026.1-ubuntu_noble-20261208175630",
+  "digest": "sha256:fe9be15abf3bac9a184132b453873c178090d0fe84e3c64f43999ba55b33c9d8",
+  "image_reference": "ghcr.io/cloudification-io/horizon@sha256:fe9be15abf3bac9a184132b453873c178090d0fe84e3c64f43999ba55b33c9d8",
+  "generated_at": "2026-12-08T17:58:53.126247+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}
