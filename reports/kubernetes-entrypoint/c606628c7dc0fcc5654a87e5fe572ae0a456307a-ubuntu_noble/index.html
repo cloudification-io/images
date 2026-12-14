@@ -418,8 +418,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
   "Trivy": {
     "Version": "0.70.0"
   },
-  "ReportID": "01a25018-d99d-7138-b236-882a973a44c1",
-  "CreatedAt": "2026-12-07T10:42:15.581081749Z",
+  "ReportID": "01a27566-c764-7663-b367-21ef039f75fe",
+  "CreatedAt": "2026-12-14T16:33:19.716419771Z",
   "ArtifactID": "sha256:54274b631272a93b2ff689b0c8fcd580ee3d3bad94e08a7618d6b1f61e566fbf",
   "ArtifactName": "ghcr.io/cloudification-io/kubernetes-entrypoint@sha256:8bb1ee400c0cb6f7ca09a1db6561caab1b287554783123d756af24c15d380411",
   "ArtifactType": "container_image",
@@ -7415,6 +7415,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "azure": 2,
             "bottlerocket": 3,
             "oracle-oval": 3,
@@ -7623,7 +7624,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "7c83f9441ba28484"
           },
           "InstalledVersion": "14.2.0-4ubuntu2~24.04.1",
-          "Status": "affected",
+          "FixedVersion": "14.2.0-4ubuntu2~24.04.2",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -7644,6 +7646,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 3,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -7659,6 +7662,41 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/errata/RHSA-2026:102895",
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111139",
+            "https://access.redhat.com/errata/RHSA-2026:111140",
+            "https://access.redhat.com/errata/RHSA-2026:111173",
+            "https://access.redhat.com/errata/RHSA-2026:111227",
+            "https://access.redhat.com/errata/RHSA-2026:111229",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
+            "https://access.redhat.com/errata/RHSA-2026:112674",
+            "https://access.redhat.com/errata/RHSA-2026:112675",
+            "https://access.redhat.com/errata/RHSA-2026:112678",
+            "https://access.redhat.com/errata/RHSA-2026:112680",
+            "https://access.redhat.com/errata/RHSA-2026:112681",
+            "https://access.redhat.com/errata/RHSA-2026:112682",
+            "https://access.redhat.com/errata/RHSA-2026:112683",
+            "https://access.redhat.com/errata/RHSA-2026:112685",
+            "https://access.redhat.com/errata/RHSA-2026:112686",
+            "https://access.redhat.com/errata/RHSA-2026:112687",
+            "https://access.redhat.com/errata/RHSA-2026:112688",
+            "https://access.redhat.com/errata/RHSA-2026:112690",
+            "https://access.redhat.com/errata/RHSA-2026:112691",
+            "https://access.redhat.com/errata/RHSA-2026:112692",
+            "https://access.redhat.com/errata/RHSA-2026:112693",
+            "https://access.redhat.com/errata/RHSA-2026:112694",
+            "https://access.redhat.com/errata/RHSA-2026:112695",
+            "https://access.redhat.com/errata/RHSA-2026:112696",
+            "https://access.redhat.com/errata/RHSA-2026:112697",
+            "https://access.redhat.com/errata/RHSA-2026:112698",
+            "https://access.redhat.com/errata/RHSA-2026:112699",
+            "https://access.redhat.com/errata/RHSA-2026:112700",
+            "https://access.redhat.com/errata/RHSA-2026:112701",
+            "https://access.redhat.com/errata/RHSA-2026:112702",
+            "https://access.redhat.com/errata/RHSA-2026:112708",
+            "https://access.redhat.com/errata/RHSA-2026:112770",
+            "https://access.redhat.com/errata/RHSA-2026:112771",
+            "https://access.redhat.com/errata/RHSA-2026:112772",
             "https://access.redhat.com/errata/RHSA-2026:73642",
             "https://access.redhat.com/errata/RHSA-2026:74569",
             "https://access.redhat.com/errata/RHSA-2026:89830",
@@ -7677,17 +7715,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/security/cve/CVE-2026-102010",
             "https://bugzilla.redhat.com/2478395",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
             "https://errata.almalinux.org/9/ALSA-2026-98483.html",
-            "https://errata.rockylinux.org/RLSA-2026:89891",
+            "https://errata.rockylinux.org/RLSA-2026:89830",
             "https://linux.oracle.com/cve/CVE-2026-102010.html",
             "https://linux.oracle.com/errata/ELSA-2026-98580.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-102010",
+            "https://ubuntu.com/security/notices/USN-9787-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-102010"
           ],
           "PublishedDate": "2026-09-28T19:16:48.83Z",
-          "LastModifiedDate": "2026-12-01T15:17:45.56Z"
+          "LastModifiedDate": "2026-12-11T12:19:54.56Z"
         },
         {
           "VulnerabilityID": "CVE-2026-114690",
@@ -7719,6 +7761,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -7733,6 +7776,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:95981",
             "https://access.redhat.com/errata/RHSA-2026:98115",
@@ -7750,22 +7795,18 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2563044",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
             "https://linux.oracle.com/cve/CVE-2026-114690.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-114690",
             "https://www.cve.org/CVERecord?id=CVE-2026-114690"
           ],
           "PublishedDate": "2026-10-30T08:16:55.047Z",
-          "LastModifiedDate": "2026-12-01T03:17:12.4Z"
+          "LastModifiedDate": "2026-12-10T07:17:58.3Z"
         },
         {
           "VulnerabilityID": "CVE-2026-114691",
@@ -7797,6 +7838,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -7811,6 +7853,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:95981",
             "https://access.redhat.com/errata/RHSA-2026:98115",
@@ -7828,22 +7872,18 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2563044",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
             "https://linux.oracle.com/cve/CVE-2026-114691.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-114691",
             "https://www.cve.org/CVERecord?id=CVE-2026-114691"
           ],
           "PublishedDate": "2026-10-30T08:16:55.257Z",
-          "LastModifiedDate": "2026-12-01T03:17:12.763Z"
+          "LastModifiedDate": "2026-12-10T07:17:58.69Z"
         },
         {
           "VulnerabilityID": "CVE-2026-115455",
@@ -7875,6 +7915,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -7887,6 +7928,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
             "https://access.redhat.com/errata/RHSA-2026:94989",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:98526",
@@ -7910,7 +7953,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
             "https://gcc.gnu.org/cgit/gcc/commit/?id=5d419c69ce2e6b86d7da75f18736904885674219",
             "https://linux.oracle.com/cve/CVE-2026-115455.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
@@ -7918,7 +7961,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://www.cve.org/CVERecord?id=CVE-2026-115455"
           ],
           "PublishedDate": "2026-10-30T08:16:55.463Z",
-          "LastModifiedDate": "2026-11-24T10:17:45.113Z"
+          "LastModifiedDate": "2026-12-10T07:17:59.09Z"
         },
         {
           "VulnerabilityID": "CVE-2026-115456",
@@ -7950,6 +7993,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 1,
             "oracle-oval": 2,
             "redhat": 1,
             "rocky": 2,
@@ -7964,6 +8008,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:95981",
             "https://access.redhat.com/errata/RHSA-2026:98524",
@@ -7982,20 +8027,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
             "https://linux.oracle.com/cve/CVE-2026-115456.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-115456",
             "https://www.cve.org/CVERecord?id=CVE-2026-115456"
           ],
           "PublishedDate": "2026-10-30T09:17:14.413Z",
-          "LastModifiedDate": "2026-12-01T04:17:17.83Z"
+          "LastModifiedDate": "2026-12-10T10:17:25.877Z"
         },
         {
           "VulnerabilityID": "CVE-2026-125709",
@@ -8039,11 +8085,12 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/errata/RHSA-2026:100125",
             "https://access.redhat.com/security/cve/CVE-2026-125709",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2569390",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-125709",
             "https://www.cve.org/CVERecord?id=CVE-2026-125709"
           ],
           "PublishedDate": "2026-11-10T12:17:18.407Z",
-          "LastModifiedDate": "2026-11-24T12:17:19.36Z"
+          "LastModifiedDate": "2026-12-08T13:19:00.403Z"
         },
         {
           "VulnerabilityID": "CVE-2026-105712",
@@ -8184,6 +8231,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "azure": 2,
             "bottlerocket": 3,
             "oracle-oval": 3,
@@ -8251,6 +8299,75 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "LastModifiedDate": "2026-09-24T20:28:01.78Z"
         },
         {
+          "VulnerabilityID": "CVE-2026-136270",
+          "PkgID": "libc-bin@2.39-0ubuntu8.9",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "121e4eed3d52006e"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-136270",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:50d80f55f8a0e8ad0da2550dae9363d282f3b577ddec98a0650656b408aea49b",
+          "Title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
+          "Description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-184",
+            "CWE-270"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110819",
+            "https://access.redhat.com/security/cve/CVE-2026-136270",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/9/ALSA-2026-110819.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u",
+            "https://linux.oracle.com/cve/CVE-2026-136270.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110775.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-136270",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
+            "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7",
+            "https://ubuntu.com/security/notices/USN-9730-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-136270"
+          ],
+          "PublishedDate": "2026-12-08T18:22:36.737Z",
+          "LastModifiedDate": "2026-12-11T18:23:09.797Z"
+        },
+        {
           "VulnerabilityID": "CVE-2026-100290",
           "PkgID": "libc-bin@2.39-0ubuntu8.9",
           "PkgName": "libc-bin",
@@ -8259,7 +8376,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "121e4eed3d52006e"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -8294,6 +8412,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://sourceware.org/bugzilla/show_bug.cgi?id=31935",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34991",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0028",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-100290"
           ],
           "PublishedDate": "2026-11-11T16:17:24.667Z",
@@ -8308,7 +8427,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "121e4eed3d52006e"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -8342,6 +8462,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://nvd.nist.gov/vuln/detail/CVE-2026-115819",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34989",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0027",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-115819"
           ],
           "PublishedDate": "2026-11-11T16:17:24.98Z",
@@ -8405,7 +8526,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "121e4eed3d52006e"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -8440,6 +8562,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0030",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-121758",
             "https://www.openwall.com/lists/oss-security/2026/11/17/32"
           ],
@@ -8455,7 +8578,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "121e4eed3d52006e"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -8468,19 +8592,29 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
           "Fingerprint": "sha256:1c21ee5e719cf0b6fe6ba5277b43c906b5fdb95f912b236759a58cd65aace70a",
-          "Title": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
+          "Title": "glibc: glibc: Denial of Service via buffer over-read during character conversion",
           "Description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-126"
           ],
           "VendorSeverity": {
+            "redhat": 2,
             "ubuntu": 2
           },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
           "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-124024",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124024",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0031",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-124024",
             "https://www.openwall.com/lists/oss-security/2026/11/17/32"
           ],
@@ -8496,7 +8630,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "121e4eed3d52006e"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -8532,11 +8667,52 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34993",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0032",
             "https://sourceware.org/pipermail/libc-alpha/2026-November/182067.html",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-126765",
             "https://www.openwall.com/lists/oss-security/2026/11/19/9"
           ],
           "PublishedDate": "2026-11-19T19:17:19.113Z",
           "LastModifiedDate": "2026-11-23T16:22:17.953Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145112",
+          "PkgID": "libc-bin@2.39-0ubuntu8.9",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "121e4eed3d52006e"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:4aab8c36b94800b458ded5205451994d397eff9e6165f104d547679e9ce36650",
+          "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
+          "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-415"
+          ],
+          "VendorSeverity": {
+            "ubuntu": 2
+          },
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35136",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD",
+            "https://www.cve.org/CVERecord?id=CVE-2026-145112"
+          ],
+          "PublishedDate": "2026-12-08T22:19:36.383Z",
+          "LastModifiedDate": "2026-12-11T18:23:59.657Z"
         },
         {
           "VulnerabilityID": "CVE-2026-18374",
@@ -8583,24 +8759,24 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/08/27/6",
             "https://access.redhat.com/errata/RHSA-2026:79281",
-            "https://access.redhat.com/errata/RHSA-2026:84753",
+            "https://access.redhat.com/errata/RHSA-2026:80798",
             "https://access.redhat.com/security/cve/CVE-2026-18374",
             "https://bugzilla.redhat.com/2513603",
             "https://bugzilla.redhat.com/2513608",
             "https://bugzilla.redhat.com/2523249",
             "https://bugzilla.redhat.com/2523274",
             "https://bugzilla.redhat.com/2524870",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2523249",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2523274",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2524870",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2525256",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18374",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-19542",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77117",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-80489",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
             "https://errata.almalinux.org/9/ALSA-2026-79281.html",
-            "https://errata.rockylinux.org/RLSA-2026:84753",
+            "https://errata.rockylinux.org/RLSA-2026:80798",
             "https://linux.oracle.com/cve/CVE-2026-18374.html",
             "https://linux.oracle.com/errata/ELSA-2026-84753.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-18374",
@@ -8643,9 +8819,12 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-22"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "oracle-oval": 3,
             "photon": 3,
             "redhat": 2,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -8655,8 +8834,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110819",
             "https://access.redhat.com/security/cve/CVE-2026-84243",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/9/ALSA-2026-110819.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
             "https://inbox.sourceware.org/libc-alpha/20261012112453.47383-1-avinal.xlvii@gmail.com",
+            "https://linux.oracle.com/cve/CVE-2026-84243.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110775.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-84243",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=17142",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0025",
@@ -8710,24 +8902,24 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/09/17/4",
-            "https://access.redhat.com/errata/RHSA-2026:84753",
             "https://access.redhat.com/errata/RHSA-2026:95618",
+            "https://access.redhat.com/errata/RHSA-2026:96087",
             "https://access.redhat.com/security/cve/CVE-2026-8674",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2536382",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2523274",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2524870",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2525256",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18374",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77117",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-80489",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-95618.html",
-            "https://errata.rockylinux.org/RLSA-2026:84753",
+            "https://errata.rockylinux.org/RLSA-2026:96087",
             "https://joshua.hu/fuzzing-glibc-libresolv",
             "https://linux.oracle.com/cve/CVE-2026-8674.html",
             "https://linux.oracle.com/errata/ELSA-2026-96087.html",
@@ -8787,19 +8979,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96087",
             "https://access.redhat.com/errata/RHSA-2026:98512",
-            "https://access.redhat.com/errata/RHSA-2026:98599",
             "https://access.redhat.com/security/cve/CVE-2026-86805",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-98512.html",
-            "https://errata.rockylinux.org/RLSA-2026:98599",
+            "https://errata.rockylinux.org/RLSA-2026:96087",
             "https://linux.oracle.com/cve/CVE-2026-86805.html",
             "https://linux.oracle.com/errata/ELSA-2026-98599.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-86805",
@@ -8855,19 +9051,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96087",
             "https://access.redhat.com/errata/RHSA-2026:98512",
-            "https://access.redhat.com/errata/RHSA-2026:98599",
             "https://access.redhat.com/security/cve/CVE-2026-95818",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-98512.html",
-            "https://errata.rockylinux.org/RLSA-2026:98599",
+            "https://errata.rockylinux.org/RLSA-2026:96087",
             "https://linux.oracle.com/cve/CVE-2026-95818.html",
             "https://linux.oracle.com/errata/ELSA-2026-98599.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-95818",
@@ -8933,6 +9133,75 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "LastModifiedDate": "2026-09-29T21:36:39.547Z"
         },
         {
+          "VulnerabilityID": "CVE-2026-136270",
+          "PkgID": "libc6@2.39-0ubuntu8.9",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "b9135ab4f9e63d33"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-136270",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:130af916d98d0d1caa75cbb5fe179359e6e2811da5e0c7f2c302498e0e06c893",
+          "Title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
+          "Description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-184",
+            "CWE-270"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110819",
+            "https://access.redhat.com/security/cve/CVE-2026-136270",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/9/ALSA-2026-110819.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u",
+            "https://linux.oracle.com/cve/CVE-2026-136270.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110775.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-136270",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
+            "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7",
+            "https://ubuntu.com/security/notices/USN-9730-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-136270"
+          ],
+          "PublishedDate": "2026-12-08T18:22:36.737Z",
+          "LastModifiedDate": "2026-12-11T18:23:09.797Z"
+        },
+        {
           "VulnerabilityID": "CVE-2026-100290",
           "PkgID": "libc6@2.39-0ubuntu8.9",
           "PkgName": "libc6",
@@ -8941,7 +9210,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "b9135ab4f9e63d33"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -8976,6 +9246,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://sourceware.org/bugzilla/show_bug.cgi?id=31935",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34991",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0028",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-100290"
           ],
           "PublishedDate": "2026-11-11T16:17:24.667Z",
@@ -8990,7 +9261,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "b9135ab4f9e63d33"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -9024,6 +9296,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://nvd.nist.gov/vuln/detail/CVE-2026-115819",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34989",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0027",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-115819"
           ],
           "PublishedDate": "2026-11-11T16:17:24.98Z",
@@ -9087,7 +9360,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "b9135ab4f9e63d33"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -9122,6 +9396,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0030",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-121758",
             "https://www.openwall.com/lists/oss-security/2026/11/17/32"
           ],
@@ -9137,7 +9412,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "b9135ab4f9e63d33"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -9150,19 +9426,29 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
           "Fingerprint": "sha256:f1718d72a5db2dfe1abb38a8ec5cd02c52e0613bdd5ac716afe6c069ee1d8392",
-          "Title": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
+          "Title": "glibc: glibc: Denial of Service via buffer over-read during character conversion",
           "Description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-126"
           ],
           "VendorSeverity": {
+            "redhat": 2,
             "ubuntu": 2
           },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
           "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-124024",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124024",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0031",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-124024",
             "https://www.openwall.com/lists/oss-security/2026/11/17/32"
           ],
@@ -9178,7 +9464,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "b9135ab4f9e63d33"
           },
           "InstalledVersion": "2.39-0ubuntu8.9",
-          "Status": "affected",
+          "FixedVersion": "2.39-0ubuntu8.13",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -9214,11 +9501,52 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://sourceware.org/bugzilla/show_bug.cgi?id=34993",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0032",
             "https://sourceware.org/pipermail/libc-alpha/2026-November/182067.html",
+            "https://ubuntu.com/security/notices/USN-9730-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-126765",
             "https://www.openwall.com/lists/oss-security/2026/11/19/9"
           ],
           "PublishedDate": "2026-11-19T19:17:19.113Z",
           "LastModifiedDate": "2026-11-23T16:22:17.953Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145112",
+          "PkgID": "libc6@2.39-0ubuntu8.9",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "b9135ab4f9e63d33"
+          },
+          "InstalledVersion": "2.39-0ubuntu8.9",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:e093d815ebfbf2e75d927b52b64300f6c1ec1cdbdadcad1140b8f1b21a8cf27e",
+          "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
+          "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-415"
+          ],
+          "VendorSeverity": {
+            "ubuntu": 2
+          },
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35136",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD",
+            "https://www.cve.org/CVERecord?id=CVE-2026-145112"
+          ],
+          "PublishedDate": "2026-12-08T22:19:36.383Z",
+          "LastModifiedDate": "2026-12-11T18:23:59.657Z"
         },
         {
           "VulnerabilityID": "CVE-2026-18374",
@@ -9265,24 +9593,24 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/08/27/6",
             "https://access.redhat.com/errata/RHSA-2026:79281",
-            "https://access.redhat.com/errata/RHSA-2026:84753",
+            "https://access.redhat.com/errata/RHSA-2026:80798",
             "https://access.redhat.com/security/cve/CVE-2026-18374",
             "https://bugzilla.redhat.com/2513603",
             "https://bugzilla.redhat.com/2513608",
             "https://bugzilla.redhat.com/2523249",
             "https://bugzilla.redhat.com/2523274",
             "https://bugzilla.redhat.com/2524870",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2523249",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2523274",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2524870",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2525256",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18374",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-19542",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77117",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-80489",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
             "https://errata.almalinux.org/9/ALSA-2026-79281.html",
-            "https://errata.rockylinux.org/RLSA-2026:84753",
+            "https://errata.rockylinux.org/RLSA-2026:80798",
             "https://linux.oracle.com/cve/CVE-2026-18374.html",
             "https://linux.oracle.com/errata/ELSA-2026-84753.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-18374",
@@ -9325,9 +9653,12 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-22"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "oracle-oval": 3,
             "photon": 3,
             "redhat": 2,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -9337,8 +9668,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110819",
             "https://access.redhat.com/security/cve/CVE-2026-84243",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/9/ALSA-2026-110819.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
             "https://inbox.sourceware.org/libc-alpha/20261012112453.47383-1-avinal.xlvii@gmail.com",
+            "https://linux.oracle.com/cve/CVE-2026-84243.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110775.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-84243",
             "https://sourceware.org/bugzilla/show_bug.cgi?id=17142",
             "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0025",
@@ -9392,24 +9736,24 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/09/17/4",
-            "https://access.redhat.com/errata/RHSA-2026:84753",
             "https://access.redhat.com/errata/RHSA-2026:95618",
+            "https://access.redhat.com/errata/RHSA-2026:96087",
             "https://access.redhat.com/security/cve/CVE-2026-8674",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2536382",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2523274",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2524870",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2525256",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18374",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77117",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-80489",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-95618.html",
-            "https://errata.rockylinux.org/RLSA-2026:84753",
+            "https://errata.rockylinux.org/RLSA-2026:96087",
             "https://joshua.hu/fuzzing-glibc-libresolv",
             "https://linux.oracle.com/cve/CVE-2026-8674.html",
             "https://linux.oracle.com/errata/ELSA-2026-96087.html",
@@ -9469,19 +9813,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96087",
             "https://access.redhat.com/errata/RHSA-2026:98512",
-            "https://access.redhat.com/errata/RHSA-2026:98599",
             "https://access.redhat.com/security/cve/CVE-2026-86805",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-98512.html",
-            "https://errata.rockylinux.org/RLSA-2026:98599",
+            "https://errata.rockylinux.org/RLSA-2026:96087",
             "https://linux.oracle.com/cve/CVE-2026-86805.html",
             "https://linux.oracle.com/errata/ELSA-2026-98599.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-86805",
@@ -9537,19 +9885,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96087",
             "https://access.redhat.com/errata/RHSA-2026:98512",
-            "https://access.redhat.com/errata/RHSA-2026:98599",
             "https://access.redhat.com/security/cve/CVE-2026-95818",
             "https://bugzilla.redhat.com/2531725",
             "https://bugzilla.redhat.com/2538209",
             "https://bugzilla.redhat.com/2538306",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2531725",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2536382",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538209",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2538306",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89092",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818",
             "https://errata.almalinux.org/9/ALSA-2026-98512.html",
-            "https://errata.rockylinux.org/RLSA-2026:98599",
+            "https://errata.rockylinux.org/RLSA-2026:96087",
             "https://linux.oracle.com/cve/CVE-2026-95818.html",
             "https://linux.oracle.com/errata/ELSA-2026-98599.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-95818",
@@ -9623,7 +9975,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "dadd023156c42eba"
           },
           "InstalledVersion": "14.2.0-4ubuntu2~24.04.1",
-          "Status": "affected",
+          "FixedVersion": "14.2.0-4ubuntu2~24.04.2",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -9644,6 +9997,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 3,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -9659,6 +10013,41 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/errata/RHSA-2026:102895",
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111139",
+            "https://access.redhat.com/errata/RHSA-2026:111140",
+            "https://access.redhat.com/errata/RHSA-2026:111173",
+            "https://access.redhat.com/errata/RHSA-2026:111227",
+            "https://access.redhat.com/errata/RHSA-2026:111229",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
+            "https://access.redhat.com/errata/RHSA-2026:112674",
+            "https://access.redhat.com/errata/RHSA-2026:112675",
+            "https://access.redhat.com/errata/RHSA-2026:112678",
+            "https://access.redhat.com/errata/RHSA-2026:112680",
+            "https://access.redhat.com/errata/RHSA-2026:112681",
+            "https://access.redhat.com/errata/RHSA-2026:112682",
+            "https://access.redhat.com/errata/RHSA-2026:112683",
+            "https://access.redhat.com/errata/RHSA-2026:112685",
+            "https://access.redhat.com/errata/RHSA-2026:112686",
+            "https://access.redhat.com/errata/RHSA-2026:112687",
+            "https://access.redhat.com/errata/RHSA-2026:112688",
+            "https://access.redhat.com/errata/RHSA-2026:112690",
+            "https://access.redhat.com/errata/RHSA-2026:112691",
+            "https://access.redhat.com/errata/RHSA-2026:112692",
+            "https://access.redhat.com/errata/RHSA-2026:112693",
+            "https://access.redhat.com/errata/RHSA-2026:112694",
+            "https://access.redhat.com/errata/RHSA-2026:112695",
+            "https://access.redhat.com/errata/RHSA-2026:112696",
+            "https://access.redhat.com/errata/RHSA-2026:112697",
+            "https://access.redhat.com/errata/RHSA-2026:112698",
+            "https://access.redhat.com/errata/RHSA-2026:112699",
+            "https://access.redhat.com/errata/RHSA-2026:112700",
+            "https://access.redhat.com/errata/RHSA-2026:112701",
+            "https://access.redhat.com/errata/RHSA-2026:112702",
+            "https://access.redhat.com/errata/RHSA-2026:112708",
+            "https://access.redhat.com/errata/RHSA-2026:112770",
+            "https://access.redhat.com/errata/RHSA-2026:112771",
+            "https://access.redhat.com/errata/RHSA-2026:112772",
             "https://access.redhat.com/errata/RHSA-2026:73642",
             "https://access.redhat.com/errata/RHSA-2026:74569",
             "https://access.redhat.com/errata/RHSA-2026:89830",
@@ -9677,17 +10066,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/security/cve/CVE-2026-102010",
             "https://bugzilla.redhat.com/2478395",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
             "https://errata.almalinux.org/9/ALSA-2026-98483.html",
-            "https://errata.rockylinux.org/RLSA-2026:89891",
+            "https://errata.rockylinux.org/RLSA-2026:89830",
             "https://linux.oracle.com/cve/CVE-2026-102010.html",
             "https://linux.oracle.com/errata/ELSA-2026-98580.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-102010",
+            "https://ubuntu.com/security/notices/USN-9787-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-102010"
           ],
           "PublishedDate": "2026-09-28T19:16:48.83Z",
-          "LastModifiedDate": "2026-12-01T15:17:45.56Z"
+          "LastModifiedDate": "2026-12-11T12:19:54.56Z"
         },
         {
           "VulnerabilityID": "CVE-2026-114690",
@@ -9719,6 +10112,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -9733,6 +10127,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:95981",
             "https://access.redhat.com/errata/RHSA-2026:98115",
@@ -9750,22 +10146,18 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2563044",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
             "https://linux.oracle.com/cve/CVE-2026-114690.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-114690",
             "https://www.cve.org/CVERecord?id=CVE-2026-114690"
           ],
           "PublishedDate": "2026-10-30T08:16:55.047Z",
-          "LastModifiedDate": "2026-12-01T03:17:12.4Z"
+          "LastModifiedDate": "2026-12-10T07:17:58.3Z"
         },
         {
           "VulnerabilityID": "CVE-2026-114691",
@@ -9797,6 +10189,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -9811,6 +10204,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:95981",
             "https://access.redhat.com/errata/RHSA-2026:98115",
@@ -9828,22 +10223,18 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2563044",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
             "https://linux.oracle.com/cve/CVE-2026-114691.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-114691",
             "https://www.cve.org/CVERecord?id=CVE-2026-114691"
           ],
           "PublishedDate": "2026-10-30T08:16:55.257Z",
-          "LastModifiedDate": "2026-12-01T03:17:12.763Z"
+          "LastModifiedDate": "2026-12-10T07:17:58.69Z"
         },
         {
           "VulnerabilityID": "CVE-2026-115455",
@@ -9875,6 +10266,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -9887,6 +10279,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
             "https://access.redhat.com/errata/RHSA-2026:94989",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:98526",
@@ -9910,7 +10304,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
             "https://gcc.gnu.org/cgit/gcc/commit/?id=5d419c69ce2e6b86d7da75f18736904885674219",
             "https://linux.oracle.com/cve/CVE-2026-115455.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
@@ -9918,7 +10312,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://www.cve.org/CVERecord?id=CVE-2026-115455"
           ],
           "PublishedDate": "2026-10-30T08:16:55.463Z",
-          "LastModifiedDate": "2026-11-24T10:17:45.113Z"
+          "LastModifiedDate": "2026-12-10T07:17:59.09Z"
         },
         {
           "VulnerabilityID": "CVE-2026-115456",
@@ -9950,6 +10344,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 1,
             "oracle-oval": 2,
             "redhat": 1,
             "rocky": 2,
@@ -9964,6 +10359,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:95981",
             "https://access.redhat.com/errata/RHSA-2026:98524",
@@ -9982,20 +10378,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
             "https://linux.oracle.com/cve/CVE-2026-115456.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-115456",
             "https://www.cve.org/CVERecord?id=CVE-2026-115456"
           ],
           "PublishedDate": "2026-10-30T09:17:14.413Z",
-          "LastModifiedDate": "2026-12-01T04:17:17.83Z"
+          "LastModifiedDate": "2026-12-10T10:17:25.877Z"
         },
         {
           "VulnerabilityID": "CVE-2026-125709",
@@ -10039,11 +10436,12 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/errata/RHSA-2026:100125",
             "https://access.redhat.com/security/cve/CVE-2026-125709",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2569390",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-125709",
             "https://www.cve.org/CVERecord?id=CVE-2026-125709"
           ],
           "PublishedDate": "2026-11-10T12:17:18.407Z",
-          "LastModifiedDate": "2026-11-24T12:17:19.36Z"
+          "LastModifiedDate": "2026-12-08T13:19:00.403Z"
         },
         {
           "VulnerabilityID": "CVE-2026-127039",
@@ -10075,6 +10473,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "azure": 2,
+            "photon": 2,
             "ubuntu": 2
           },
           "References": [
@@ -10117,6 +10516,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "azure": 2,
+            "photon": 2,
             "ubuntu": 2
           },
           "References": [
@@ -10158,11 +10558,11 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-367"
           ],
           "VendorSeverity": {
-            "redhat": 2,
+            "redhat": 1,
             "ubuntu": 2
           },
           "References": [
-            "http://gnutls.com",
+            "http://gnutls.org",
             "https://access.redhat.com/security/cve/CVE-2026-67693",
             "https://gist.github.com/lkloliver/6fbfc191bc6163942c8017551ac3f238",
             "https://github.com/lkloliver/poc/tree/main/CVE-2026-67693",
@@ -10252,7 +10652,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "azure": 2,
-            "redhat": 2,
+            "redhat": 1,
             "ubuntu": 2
           },
           "References": [
@@ -10302,14 +10702,9 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "redhat": 2,
             "ubuntu": 2
           },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-              "V3Score": 5.3
-            }
-          },
           "References": [
             "http://gnutls.com",
+            "http://gnutls.org",
             "https://access.redhat.com/security/cve/CVE-2026-95184",
             "https://evil.com",
             "https://gist.github.com/lkloliver/0c8b47fa75a0958fa88587665b82ae15",
@@ -10364,7 +10759,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://gitlab.com/gnutls/gnutls/-/blob/e2169a87c7fb91935c2845088204b102baed4c5f/SECURITY.md",
             "https://gitlab.com/gnutls/gnutls/-/work_items/1965",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-95210",
-            "https://www.cve.org/CVERecord?id=CVE-2026-95210"
+            "https://www.cve.org/CVERecord?id=CVE-2026-95210",
+            "https://www.gnutls.org"
           ],
           "PublishedDate": "2026-10-08T18:18:33.37Z",
           "LastModifiedDate": "2026-11-04T05:19:06.733Z"
@@ -10400,6 +10796,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "azure": 2,
             "bottlerocket": 3,
             "oracle-oval": 3,
@@ -10516,8 +10913,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
+            "https://access.redhat.com/errata/RHSA-2026:81613",
             "https://access.redhat.com/security/cve/CVE-2026-103111",
             "https://bugzilla.redhat.com/2528993",
             "https://bugzilla.redhat.com/2531743",
@@ -10527,22 +10924,16 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2531747",
             "https://bugzilla.redhat.com/2543797",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2528993",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531743",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2531744",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531745",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2531746",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531747",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2543797",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-103111",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86145",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89156",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89157",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89158",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81613",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-r9hj-j2rw-4q3m",
             "https://github.com/advisories/GHSA-mq4r-p73m-gphj",
             "https://linux.oracle.com/cve/CVE-2026-103111.html",
@@ -10608,8 +10999,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86145",
             "http://www.openwall.com/lists/oss-security/2026/09/05/3",
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
+            "https://access.redhat.com/errata/RHSA-2026:81613",
             "https://access.redhat.com/security/cve/CVE-2026-86145",
             "https://bugzilla.redhat.com/2528993",
             "https://bugzilla.redhat.com/2531743",
@@ -10619,22 +11010,16 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2531747",
             "https://bugzilla.redhat.com/2543797",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2528993",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531743",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2531744",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531745",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2531746",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531747",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2543797",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-103111",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86145",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89156",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89157",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89158",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81613",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-3r4p-g7gg-ppmf",
             "https://github.com/advisories/GHSA-hmq6-c24m-v98g",
@@ -10798,8 +11183,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
+            "https://access.redhat.com/errata/RHSA-2026:81613",
             "https://access.redhat.com/security/cve/CVE-2026-89157",
             "https://bugzilla.redhat.com/2528993",
             "https://bugzilla.redhat.com/2531743",
@@ -10809,22 +11194,16 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2531747",
             "https://bugzilla.redhat.com/2543797",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2528993",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531743",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2531744",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531745",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2531746",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531747",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2543797",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-103111",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86145",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89156",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89157",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89158",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81613",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-q8g2-wprr-34m9",
             "https://github.com/advisories/GHSA-797w-fgfq-r75v",
@@ -10832,6 +11211,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://linux.oracle.com/errata/ELSA-2026-81613.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-89157",
             "https://ubuntu.com/security/notices/USN-8974-1",
+            "https://ubuntu.com/security/notices/USN-9656-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-89157"
           ],
           "PublishedDate": "2026-09-11T04:18:03.753Z",
@@ -10891,8 +11271,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
+            "https://access.redhat.com/errata/RHSA-2026:81613",
             "https://access.redhat.com/security/cve/CVE-2026-89158",
             "https://bugzilla.redhat.com/2528993",
             "https://bugzilla.redhat.com/2531743",
@@ -10902,22 +11282,16 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2531747",
             "https://bugzilla.redhat.com/2543797",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2528993",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531743",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2531744",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531745",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2531746",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2531747",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2543797",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-103111",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86145",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89156",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89157",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89158",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81613",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-fmgr-6ggq-9859",
             "https://github.com/advisories/GHSA-9v67-x694-f2jr",
@@ -10925,6 +11299,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://linux.oracle.com/errata/ELSA-2026-81613.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-89158",
             "https://ubuntu.com/security/notices/USN-8974-1",
+            "https://ubuntu.com/security/notices/USN-9656-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-89158"
           ],
           "PublishedDate": "2026-09-11T04:18:03.97Z",
@@ -11150,6 +11525,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "azure": 2,
             "bottlerocket": 3,
             "oracle-oval": 3,
@@ -11246,11 +11622,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-416"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 2,
             "azure": 3,
             "julia": 3,
+            "oracle-oval": 3,
             "photon": 3,
             "redhat": 1,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -11264,11 +11643,58 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-107493",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
             "https://github.com/advisories/GHSA-jvvm-vvmf-jf3r",
             "https://github.com/openssl/openssl/commit/0486dfadfec558e1808f59d35a8d79e541c4e7d7",
             "https://github.com/openssl/openssl/commit/c57a5ccf0c060755b5494a6870922b7c6cdd7dd8",
             "https://github.com/openssl/openssl/commit/c8f6d04f8e6d40b1bf83334e4a2ec9daf5943a3d",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-107493.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-107493",
             "https://openssl-library.org/news/secadv/20261117.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -11307,11 +11733,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-835"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 2,
             "azure": 2,
             "julia": 3,
+            "oracle-oval": 3,
             "photon": 3,
             "redhat": 2,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -11325,11 +11754,58 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-107496",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
             "https://github.com/advisories/GHSA-vv67-6crp-mvmp",
             "https://github.com/openssl/openssl/commit/36e15b618decdff1b116eead6747718e6e729ad2",
             "https://github.com/openssl/openssl/commit/a0051cfe699bf5a047bc1c4faef65f80f7987366",
             "https://github.com/openssl/openssl/commit/a8531368ddb1f86d2a2782a8b693926bb67b59e7",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-107496.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-107496",
             "https://openssl-library.org/news/secadv/20261110.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -11337,6 +11813,57 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "PublishedDate": "2026-11-10T19:18:02.583Z",
           "LastModifiedDate": "2026-11-16T19:17:24.6Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-120666",
+          "PkgID": "libssl3t64@3.0.13-0ubuntu3.16",
+          "PkgName": "libssl3t64",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.16?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "8c7df7e7a607f4eb"
+          },
+          "InstalledVersion": "3.0.13-0ubuntu3.16",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:752ae327961cee758abc3c0f97a8d5ea69c69f8b335fecac43d2a528dace5552",
+          "Title": "openssl: openssl: Message forgery via improper processing of additional authenticated data in AES-SIV",
+          "Description": "Issue summary: An application that passes additional authenticated data to\nEVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using\nAES-SIV may have that data excluded from authentication, while the call still\nreports success.\n\nImpact summary: Data an application intended to authenticate within a message\nis silently left unauthenticated. An attacker can forge the AAD in messages\nsent or received by such an application.\n\nCWE: CWE-345: Insufficient Verification of Data Authenticity\n\nDescription: AES-SIV in the default provider is an AEAD mode, and\nEVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece\nof additional authenticated data (AAD) into the S2V state before the tag is\ncomputed. When an application supplies AAD after the plaintext,\naes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already\nbeen computed and that state is never read again. The call returns success and\nleaves nothing on the error queue.\n\nOnly applications that use AES-SIV through the default provider and pass AAD\nin that order are exposed. The usual sequence, setting the tag and supplying\nAAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS\nimplementations do not use AES-SIV this way. Other AEAD ciphers either reject\nlate AAD or authenticate it.\n\nA signer that supplies AAD after the plaintext produces a tag covering only\nthe AAD sent before it, so an attacker can drop the later AAD and the message\nstill verifies. The severity is Low because the flaw depends on an unusual\ncall order chosen by the application.\n\nFIPS impact: no\nThe AES-SIV algorithms are not FIPS validated.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-345"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-120666",
+            "https://github.com/advisories/GHSA-jmxr-64pp-4vfg",
+            "https://github.com/openssl/openssl/commit/429ed93eed02e337ac260d45a583353edab40070",
+            "https://github.com/openssl/openssl/commit/a35cd3a5625b83643e4896115683cc12f39a8df6",
+            "https://github.com/openssl/openssl/commit/d48c5f13ade12430eb6ada25224ba04261310c41",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-120666",
+            "https://openssl-library.org/news/secadv/20261201.txt",
+            "https://www.cve.org/CVERecord?id=CVE-2026-120666"
+          ],
+          "PublishedDate": "2026-12-01T17:17:20.363Z",
+          "LastModifiedDate": "2026-12-07T19:17:30Z"
         },
         {
           "VulnerabilityID": "CVE-2026-121481",
@@ -11419,10 +11946,12 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-400"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 2,
             "julia": 3,
-            "photon": 3,
+            "oracle-oval": 3,
             "redhat": 2,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -11436,12 +11965,59 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-121482",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
             "https://github.com/advisories/GHSA-frqh-hqg8-j36v",
             "https://github.com/openssl/openssl/commit/14a9f9ad6e8a17437fb75545f33e4fc56e9d41f6",
             "https://github.com/openssl/openssl/commit/468c287cf451a834b370b69ab321b8ffdfac23aa",
             "https://github.com/openssl/openssl/commit/c37874e29c43e86f5ed94d02275f1c31cf68afb3",
             "https://github.com/openssl/openssl/pull/33546",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-121482.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-121482",
             "https://openssl-library.org/news/secadv/20261124.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -11480,10 +12056,12 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-476"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 2,
             "julia": 3,
-            "photon": 3,
+            "oracle-oval": 3,
             "redhat": 2,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -11497,12 +12075,59 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-84786",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
             "https://github.com/advisories/GHSA-fwhc-6r4g-7gqw",
             "https://github.com/openssl/openssl/commit/1ad851363d5b8588b0d40edcc045fd633e93f0c2",
             "https://github.com/openssl/openssl/commit/a7e57082ccb27330a42f5f116a4e125b13bdcfef",
             "https://github.com/openssl/openssl/commit/fecc9ee387f3be48afdaced3aeef243dc1566aab",
             "https://github.com/openssl/openssl/pull/33634",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-84786.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-84786",
             "https://openssl-library.org/news/secadv/20261124.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -11541,8 +12166,11 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-400"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "julia": 2,
+            "oracle-oval": 3,
             "redhat": 2,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -11556,12 +12184,59 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-95690",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
             "https://github.com/advisories/GHSA-g3cx-p9rc-jf32",
             "https://github.com/openssl/openssl/pull/33620",
             "https://github.com/openssl/openssl/pull/33620%20%28master%2C%204.1%20branch%29",
             "https://github.com/openssl/openssl/pull/33729",
             "https://github.com/openssl/openssl/pull/33729%20%284.0%2C%203.5%20branch%29",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-95690.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-95690",
             "https://www.cve.org/CVERecord?id=CVE-2026-95690"
           ],
@@ -11577,7 +12252,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "d275542b6d4d1200"
           },
           "InstalledVersion": "14.2.0-4ubuntu2~24.04.1",
-          "Status": "affected",
+          "FixedVersion": "14.2.0-4ubuntu2~24.04.2",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -11598,6 +12274,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 3,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -11613,6 +12290,41 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/errata/RHSA-2026:102895",
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111139",
+            "https://access.redhat.com/errata/RHSA-2026:111140",
+            "https://access.redhat.com/errata/RHSA-2026:111173",
+            "https://access.redhat.com/errata/RHSA-2026:111227",
+            "https://access.redhat.com/errata/RHSA-2026:111229",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
+            "https://access.redhat.com/errata/RHSA-2026:112674",
+            "https://access.redhat.com/errata/RHSA-2026:112675",
+            "https://access.redhat.com/errata/RHSA-2026:112678",
+            "https://access.redhat.com/errata/RHSA-2026:112680",
+            "https://access.redhat.com/errata/RHSA-2026:112681",
+            "https://access.redhat.com/errata/RHSA-2026:112682",
+            "https://access.redhat.com/errata/RHSA-2026:112683",
+            "https://access.redhat.com/errata/RHSA-2026:112685",
+            "https://access.redhat.com/errata/RHSA-2026:112686",
+            "https://access.redhat.com/errata/RHSA-2026:112687",
+            "https://access.redhat.com/errata/RHSA-2026:112688",
+            "https://access.redhat.com/errata/RHSA-2026:112690",
+            "https://access.redhat.com/errata/RHSA-2026:112691",
+            "https://access.redhat.com/errata/RHSA-2026:112692",
+            "https://access.redhat.com/errata/RHSA-2026:112693",
+            "https://access.redhat.com/errata/RHSA-2026:112694",
+            "https://access.redhat.com/errata/RHSA-2026:112695",
+            "https://access.redhat.com/errata/RHSA-2026:112696",
+            "https://access.redhat.com/errata/RHSA-2026:112697",
+            "https://access.redhat.com/errata/RHSA-2026:112698",
+            "https://access.redhat.com/errata/RHSA-2026:112699",
+            "https://access.redhat.com/errata/RHSA-2026:112700",
+            "https://access.redhat.com/errata/RHSA-2026:112701",
+            "https://access.redhat.com/errata/RHSA-2026:112702",
+            "https://access.redhat.com/errata/RHSA-2026:112708",
+            "https://access.redhat.com/errata/RHSA-2026:112770",
+            "https://access.redhat.com/errata/RHSA-2026:112771",
+            "https://access.redhat.com/errata/RHSA-2026:112772",
             "https://access.redhat.com/errata/RHSA-2026:73642",
             "https://access.redhat.com/errata/RHSA-2026:74569",
             "https://access.redhat.com/errata/RHSA-2026:89830",
@@ -11631,17 +12343,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/security/cve/CVE-2026-102010",
             "https://bugzilla.redhat.com/2478395",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
             "https://errata.almalinux.org/9/ALSA-2026-98483.html",
-            "https://errata.rockylinux.org/RLSA-2026:89891",
+            "https://errata.rockylinux.org/RLSA-2026:89830",
             "https://linux.oracle.com/cve/CVE-2026-102010.html",
             "https://linux.oracle.com/errata/ELSA-2026-98580.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-102010",
+            "https://ubuntu.com/security/notices/USN-9787-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-102010"
           ],
           "PublishedDate": "2026-09-28T19:16:48.83Z",
-          "LastModifiedDate": "2026-12-01T15:17:45.56Z"
+          "LastModifiedDate": "2026-12-11T12:19:54.56Z"
         },
         {
           "VulnerabilityID": "CVE-2026-114690",
@@ -11673,6 +12389,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -11687,6 +12404,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:95981",
             "https://access.redhat.com/errata/RHSA-2026:98115",
@@ -11704,22 +12423,18 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2563044",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
             "https://linux.oracle.com/cve/CVE-2026-114690.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-114690",
             "https://www.cve.org/CVERecord?id=CVE-2026-114690"
           ],
           "PublishedDate": "2026-10-30T08:16:55.047Z",
-          "LastModifiedDate": "2026-12-01T03:17:12.4Z"
+          "LastModifiedDate": "2026-12-10T07:17:58.3Z"
         },
         {
           "VulnerabilityID": "CVE-2026-114691",
@@ -11751,6 +12466,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -11765,6 +12481,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:95981",
             "https://access.redhat.com/errata/RHSA-2026:98115",
@@ -11782,22 +12500,18 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2563044",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
             "https://linux.oracle.com/cve/CVE-2026-114691.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-114691",
             "https://www.cve.org/CVERecord?id=CVE-2026-114691"
           ],
           "PublishedDate": "2026-10-30T08:16:55.257Z",
-          "LastModifiedDate": "2026-12-01T03:17:12.763Z"
+          "LastModifiedDate": "2026-12-10T07:17:58.69Z"
         },
         {
           "VulnerabilityID": "CVE-2026-115455",
@@ -11829,6 +12543,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2,
@@ -11841,6 +12556,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111088",
+            "https://access.redhat.com/errata/RHSA-2026:111862",
             "https://access.redhat.com/errata/RHSA-2026:94989",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:98526",
@@ -11864,7 +12581,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
             "https://gcc.gnu.org/cgit/gcc/commit/?id=5d419c69ce2e6b86d7da75f18736904885674219",
             "https://linux.oracle.com/cve/CVE-2026-115455.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
@@ -11872,7 +12589,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://www.cve.org/CVERecord?id=CVE-2026-115455"
           ],
           "PublishedDate": "2026-10-30T08:16:55.463Z",
-          "LastModifiedDate": "2026-11-24T10:17:45.113Z"
+          "LastModifiedDate": "2026-12-10T07:17:59.09Z"
         },
         {
           "VulnerabilityID": "CVE-2026-115456",
@@ -11904,6 +12621,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 2,
+            "azure": 1,
             "oracle-oval": 2,
             "redhat": 1,
             "rocky": 2,
@@ -11918,6 +12636,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102947",
             "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:111088",
             "https://access.redhat.com/errata/RHSA-2026:95581",
             "https://access.redhat.com/errata/RHSA-2026:95981",
             "https://access.redhat.com/errata/RHSA-2026:98524",
@@ -11936,20 +12655,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
             "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-            "https://errata.rockylinux.org/RLSA-2026:98648",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
             "https://linux.oracle.com/cve/CVE-2026-115456.html",
             "https://linux.oracle.com/errata/ELSA-2026-99632.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-115456",
             "https://www.cve.org/CVERecord?id=CVE-2026-115456"
           ],
           "PublishedDate": "2026-10-30T09:17:14.413Z",
-          "LastModifiedDate": "2026-12-01T04:17:17.83Z"
+          "LastModifiedDate": "2026-12-10T10:17:25.877Z"
         },
         {
           "VulnerabilityID": "CVE-2026-125709",
@@ -11993,11 +12713,12 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/errata/RHSA-2026:100125",
             "https://access.redhat.com/security/cve/CVE-2026-125709",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2569390",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-125709",
             "https://www.cve.org/CVERecord?id=CVE-2026-125709"
           ],
           "PublishedDate": "2026-11-10T12:17:18.407Z",
-          "LastModifiedDate": "2026-11-24T12:17:19.36Z"
+          "LastModifiedDate": "2026-12-08T13:19:00.403Z"
         },
         {
           "VulnerabilityID": "CVE-2026-121876",
@@ -12028,8 +12749,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-359"
           ],
           "VendorSeverity": {
-            "alma": 3,
-            "oracle-oval": 3,
+            "alma": 4,
+            "oracle-oval": 4,
             "redhat": 3,
             "rocky": 3,
             "ubuntu": 2
@@ -12044,44 +12765,54 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/errata/RHSA-2026:102168",
             "https://access.redhat.com/errata/RHSA-2026:104032",
             "https://access.redhat.com/errata/RHSA-2026:104044",
+            "https://access.redhat.com/errata/RHSA-2026:109533",
+            "https://access.redhat.com/errata/RHSA-2026:113828",
+            "https://access.redhat.com/errata/RHSA-2026:113830",
             "https://access.redhat.com/security/cve/CVE-2026-121876",
-            "https://bugzilla.redhat.com/2507051",
-            "https://bugzilla.redhat.com/2507085",
+            "https://bugzilla.redhat.com/2422665",
+            "https://bugzilla.redhat.com/2422812",
+            "https://bugzilla.redhat.com/2482621",
+            "https://bugzilla.redhat.com/2492337",
+            "https://bugzilla.redhat.com/2492355",
+            "https://bugzilla.redhat.com/2492709",
+            "https://bugzilla.redhat.com/2507086",
+            "https://bugzilla.redhat.com/2507093",
             "https://bugzilla.redhat.com/2507186",
-            "https://bugzilla.redhat.com/2507795",
-            "https://bugzilla.redhat.com/2513211",
-            "https://bugzilla.redhat.com/2516250",
-            "https://bugzilla.redhat.com/2516417",
-            "https://bugzilla.redhat.com/2516430",
-            "https://bugzilla.redhat.com/2516437",
-            "https://bugzilla.redhat.com/2516869",
-            "https://bugzilla.redhat.com/2516878",
-            "https://bugzilla.redhat.com/2516915",
-            "https://bugzilla.redhat.com/2521501",
-            "https://bugzilla.redhat.com/2532164",
-            "https://bugzilla.redhat.com/2532446",
-            "https://bugzilla.redhat.com/2532454",
-            "https://bugzilla.redhat.com/2532459",
-            "https://bugzilla.redhat.com/2536267",
-            "https://bugzilla.redhat.com/2536280",
-            "https://bugzilla.redhat.com/2536295",
-            "https://bugzilla.redhat.com/2536521",
-            "https://bugzilla.redhat.com/2540179",
-            "https://bugzilla.redhat.com/2540228",
-            "https://bugzilla.redhat.com/2540337",
-            "https://bugzilla.redhat.com/2540363",
-            "https://bugzilla.redhat.com/2540411",
-            "https://bugzilla.redhat.com/2540491",
-            "https://bugzilla.redhat.com/2540541",
-            "https://bugzilla.redhat.com/2541010",
-            "https://bugzilla.redhat.com/2546355",
-            "https://bugzilla.redhat.com/2546490",
-            "https://bugzilla.redhat.com/2555002",
+            "https://bugzilla.redhat.com/2507746",
+            "https://bugzilla.redhat.com/2513163",
+            "https://bugzilla.redhat.com/2513197",
+            "https://bugzilla.redhat.com/2513285",
+            "https://bugzilla.redhat.com/2513385",
+            "https://bugzilla.redhat.com/2513428",
+            "https://bugzilla.redhat.com/2516276",
+            "https://bugzilla.redhat.com/2516561",
+            "https://bugzilla.redhat.com/2516623",
+            "https://bugzilla.redhat.com/2524511",
+            "https://bugzilla.redhat.com/2525427",
+            "https://bugzilla.redhat.com/2525861",
+            "https://bugzilla.redhat.com/2527878",
+            "https://bugzilla.redhat.com/2532101",
+            "https://bugzilla.redhat.com/2535202",
+            "https://bugzilla.redhat.com/2535212",
+            "https://bugzilla.redhat.com/2535215",
+            "https://bugzilla.redhat.com/2535219",
+            "https://bugzilla.redhat.com/2535372",
+            "https://bugzilla.redhat.com/2536143",
+            "https://bugzilla.redhat.com/2536327",
+            "https://bugzilla.redhat.com/2536568",
+            "https://bugzilla.redhat.com/2536769",
+            "https://bugzilla.redhat.com/2541018",
+            "https://bugzilla.redhat.com/2546376",
+            "https://bugzilla.redhat.com/2546414",
             "https://bugzilla.redhat.com/2558210",
-            "https://bugzilla.redhat.com/2559696",
-            "https://bugzilla.redhat.com/2562676",
-            "https://bugzilla.redhat.com/2565278",
-            "https://bugzilla.redhat.com/2570103",
+            "https://bugzilla.redhat.com/2565285",
+            "https://bugzilla.redhat.com/2568632",
+            "https://bugzilla.redhat.com/2576800",
+            "https://bugzilla.redhat.com/2576937",
+            "https://bugzilla.redhat.com/2577577",
+            "https://bugzilla.redhat.com/2586354",
+            "https://bugzilla.redhat.com/2586988",
+            "https://bugzilla.redhat.com/2587230",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2507051",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2507085",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2507186",
@@ -12157,15 +12888,16 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99167",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99227",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99288",
-            "https://errata.almalinux.org/10/ALSA-2026-102168.html",
+            "https://errata.almalinux.org/9/ALSA-2026-109533.html",
             "https://errata.rockylinux.org/RLSA-2026:102168",
+            "https://issues.redhat.com/browse/RHEL-307271",
             "https://linux.oracle.com/cve/CVE-2026-121876.html",
-            "https://linux.oracle.com/errata/ELSA-2026-102168.html",
+            "https://linux.oracle.com/errata/ELSA-2026-109533.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-121876",
             "https://www.cve.org/CVERecord?id=CVE-2026-121876"
           ],
           "PublishedDate": "2026-11-12T17:17:29.04Z",
-          "LastModifiedDate": "2026-11-27T13:17:21.74Z"
+          "LastModifiedDate": "2026-12-12T04:17:28.06Z"
         },
         {
           "VulnerabilityID": "CVE-2026-40228",
@@ -12249,8 +12981,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-359"
           ],
           "VendorSeverity": {
-            "alma": 3,
-            "oracle-oval": 3,
+            "alma": 4,
+            "oracle-oval": 4,
             "redhat": 3,
             "rocky": 3,
             "ubuntu": 2
@@ -12265,44 +12997,54 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://access.redhat.com/errata/RHSA-2026:102168",
             "https://access.redhat.com/errata/RHSA-2026:104032",
             "https://access.redhat.com/errata/RHSA-2026:104044",
+            "https://access.redhat.com/errata/RHSA-2026:109533",
+            "https://access.redhat.com/errata/RHSA-2026:113828",
+            "https://access.redhat.com/errata/RHSA-2026:113830",
             "https://access.redhat.com/security/cve/CVE-2026-121876",
-            "https://bugzilla.redhat.com/2507051",
-            "https://bugzilla.redhat.com/2507085",
+            "https://bugzilla.redhat.com/2422665",
+            "https://bugzilla.redhat.com/2422812",
+            "https://bugzilla.redhat.com/2482621",
+            "https://bugzilla.redhat.com/2492337",
+            "https://bugzilla.redhat.com/2492355",
+            "https://bugzilla.redhat.com/2492709",
+            "https://bugzilla.redhat.com/2507086",
+            "https://bugzilla.redhat.com/2507093",
             "https://bugzilla.redhat.com/2507186",
-            "https://bugzilla.redhat.com/2507795",
-            "https://bugzilla.redhat.com/2513211",
-            "https://bugzilla.redhat.com/2516250",
-            "https://bugzilla.redhat.com/2516417",
-            "https://bugzilla.redhat.com/2516430",
-            "https://bugzilla.redhat.com/2516437",
-            "https://bugzilla.redhat.com/2516869",
-            "https://bugzilla.redhat.com/2516878",
-            "https://bugzilla.redhat.com/2516915",
-            "https://bugzilla.redhat.com/2521501",
-            "https://bugzilla.redhat.com/2532164",
-            "https://bugzilla.redhat.com/2532446",
-            "https://bugzilla.redhat.com/2532454",
-            "https://bugzilla.redhat.com/2532459",
-            "https://bugzilla.redhat.com/2536267",
-            "https://bugzilla.redhat.com/2536280",
-            "https://bugzilla.redhat.com/2536295",
-            "https://bugzilla.redhat.com/2536521",
-            "https://bugzilla.redhat.com/2540179",
-            "https://bugzilla.redhat.com/2540228",
-            "https://bugzilla.redhat.com/2540337",
-            "https://bugzilla.redhat.com/2540363",
-            "https://bugzilla.redhat.com/2540411",
-            "https://bugzilla.redhat.com/2540491",
-            "https://bugzilla.redhat.com/2540541",
-            "https://bugzilla.redhat.com/2541010",
-            "https://bugzilla.redhat.com/2546355",
-            "https://bugzilla.redhat.com/2546490",
-            "https://bugzilla.redhat.com/2555002",
+            "https://bugzilla.redhat.com/2507746",
+            "https://bugzilla.redhat.com/2513163",
+            "https://bugzilla.redhat.com/2513197",
+            "https://bugzilla.redhat.com/2513285",
+            "https://bugzilla.redhat.com/2513385",
+            "https://bugzilla.redhat.com/2513428",
+            "https://bugzilla.redhat.com/2516276",
+            "https://bugzilla.redhat.com/2516561",
+            "https://bugzilla.redhat.com/2516623",
+            "https://bugzilla.redhat.com/2524511",
+            "https://bugzilla.redhat.com/2525427",
+            "https://bugzilla.redhat.com/2525861",
+            "https://bugzilla.redhat.com/2527878",
+            "https://bugzilla.redhat.com/2532101",
+            "https://bugzilla.redhat.com/2535202",
+            "https://bugzilla.redhat.com/2535212",
+            "https://bugzilla.redhat.com/2535215",
+            "https://bugzilla.redhat.com/2535219",
+            "https://bugzilla.redhat.com/2535372",
+            "https://bugzilla.redhat.com/2536143",
+            "https://bugzilla.redhat.com/2536327",
+            "https://bugzilla.redhat.com/2536568",
+            "https://bugzilla.redhat.com/2536769",
+            "https://bugzilla.redhat.com/2541018",
+            "https://bugzilla.redhat.com/2546376",
+            "https://bugzilla.redhat.com/2546414",
             "https://bugzilla.redhat.com/2558210",
-            "https://bugzilla.redhat.com/2559696",
-            "https://bugzilla.redhat.com/2562676",
-            "https://bugzilla.redhat.com/2565278",
-            "https://bugzilla.redhat.com/2570103",
+            "https://bugzilla.redhat.com/2565285",
+            "https://bugzilla.redhat.com/2568632",
+            "https://bugzilla.redhat.com/2576800",
+            "https://bugzilla.redhat.com/2576937",
+            "https://bugzilla.redhat.com/2577577",
+            "https://bugzilla.redhat.com/2586354",
+            "https://bugzilla.redhat.com/2586988",
+            "https://bugzilla.redhat.com/2587230",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2507051",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2507085",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2507186",
@@ -12378,15 +13120,16 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99167",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99227",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-99288",
-            "https://errata.almalinux.org/10/ALSA-2026-102168.html",
+            "https://errata.almalinux.org/9/ALSA-2026-109533.html",
             "https://errata.rockylinux.org/RLSA-2026:102168",
+            "https://issues.redhat.com/browse/RHEL-307271",
             "https://linux.oracle.com/cve/CVE-2026-121876.html",
-            "https://linux.oracle.com/errata/ELSA-2026-102168.html",
+            "https://linux.oracle.com/errata/ELSA-2026-109533.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-121876",
             "https://www.cve.org/CVERecord?id=CVE-2026-121876"
           ],
           "PublishedDate": "2026-11-12T17:17:29.04Z",
-          "LastModifiedDate": "2026-11-27T13:17:21.74Z"
+          "LastModifiedDate": "2026-12-12T04:17:28.06Z"
         },
         {
           "VulnerabilityID": "CVE-2026-40228",
@@ -12472,6 +13215,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "azure": 2,
             "bottlerocket": 3,
             "oracle-oval": 3,
@@ -12547,7 +13291,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "8fcf5a6c77134390"
           },
           "InstalledVersion": "1.5.5+dfsg2-2build1.1",
-          "Status": "affected",
+          "FixedVersion": "1.5.5+dfsg2-2ubuntu0.1",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114",
             "DiffID": "sha256:123a078714d5ea9382d4d9f550753aefce8b34ec5ae11ae8273038d3bcbb943f"
@@ -12567,9 +13312,12 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-226"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 2,
             "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -12580,14 +13328,26 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/11/24/1",
+            "https://access.redhat.com/errata/RHSA-2026:109203",
+            "https://access.redhat.com/errata/RHSA-2026:109348",
             "https://access.redhat.com/security/cve/CVE-2026-124851",
+            "https://bugzilla.redhat.com/2576336",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576336",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124851",
+            "https://errata.almalinux.org/9/ALSA-2026-109348.html",
+            "https://errata.rockylinux.org/RLSA-2026:109203",
+            "https://linux.oracle.com/cve/CVE-2026-124851.html",
+            "https://linux.oracle.com/errata/ELSA-2026-113219.html",
             "https://lists.debian.org/debian-lts-announce/2026/11/msg00073.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-124851",
+            "https://ubuntu.com/security/notices/USN-9627-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-124851",
             "https://www.facebook.com/security/advisories/cve-2026-124851"
           ],
           "PublishedDate": "2026-11-24T00:17:28.767Z",
-          "LastModifiedDate": "2026-11-30T15:17:15.763Z"
+          "LastModifiedDate": "2026-12-08T13:19:00.233Z"
         },
         {
           "VulnerabilityID": "CVE-2024-56433",
@@ -12684,6 +13444,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "azure": 2,
             "bottlerocket": 3,
             "oracle-oval": 3,
@@ -12815,6 +13576,47 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "LastModifiedDate": "2026-10-15T01:19:16.297Z"
         },
         {
+          "VulnerabilityID": "CVE-2026-148636",
+          "PkgID": "perl-base@5.38.2-3.2ubuntu0.6",
+          "PkgName": "perl-base",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/perl-base@5.38.2-3.2ubuntu0.6?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "6c5bb756978fc0e5"
+          },
+          "InstalledVersion": "5.38.2-3.2ubuntu0.6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
+            "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-148636",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Fingerprint": "sha256:f65d4d47b0865b51055970f530032640bd2986322d54c40ef3bd8bb12544e129",
+          "Title": "CPAN::Meta::YAML versions before 0.021 for Perl take quadratic time to ...",
+          "Description": "CPAN::Meta::YAML versions before 0.021 for Perl take quadratic time to load a value containing a long run of whitespace.\n\nCPAN::Meta::YAML reads and writes a subset of YAML for CPAN Meta files.\n\nTrailing whitespace is stripped from each scalar value with s/\\s*\\z//. Because \\s* can match the empty string, the match is attempted at every offset, and inside a run of whitespace followed by another character each attempt scans the rest of the run before failing. The time grows with the square of the run's length.\n\nAn attacker who can supply a YAML document can exhaust CPU with a single long line.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-1333"
+          ],
+          "VendorSeverity": {
+            "ubuntu": 2
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/12/09/15",
+            "https://lists.security.metacpan.org/cve-announce/msg/45730513/",
+            "https://metacpan.org/release/ETHER/CPAN-Meta-YAML-0.021/changes",
+            "https://metacpan.org/release/ETHER/CPAN-Meta-YAML-0.021/diff/ETHER/CPAN-Meta-YAML-0.020#lib/CPAN/Meta/YAML.pm",
+            "https://www.cve.org/CVERecord?id=CVE-2026-148636"
+          ],
+          "PublishedDate": "2026-12-09T20:24:26.977Z",
+          "LastModifiedDate": "2026-12-09T21:41:43.33Z"
+        },
+        {
           "VulnerabilityID": "CVE-2026-40558",
           "PkgID": "perl-base@5.38.2-3.2ubuntu0.6",
           "PkgName": "perl-base",
@@ -12843,6 +13645,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "CWE-918"
           ],
           "VendorSeverity": {
+            "azure": 2,
             "ubuntu": 2
           },
           "References": [
@@ -12850,6 +13653,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12%20%28v3.17%29",
             "https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12.patch",
             "https://metacpan.org/release/SHAY/libnet-3.17/changes",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-40558",
             "https://www.cve.org/CVERecord?id=CVE-2026-40558"
           ],
           "PublishedDate": "2026-11-29T23:17:02.033Z",
@@ -12911,7 +13715,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "9bddbc36b595eb6"
           },
           "InstalledVersion": "1.35+dfsg-3ubuntu0.4",
-          "Status": "affected",
+          "FixedVersion": "1.35+dfsg-3ubuntu0.5",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -12959,18 +13764,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2455360",
             "https://bugzilla.redhat.com/2509735",
             "https://bugzilla.redhat.com/2509843",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2379592",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2455360",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2509735",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2509843",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-45582",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18477",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18508",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5704",
             "https://errata.almalinux.org/9/ALSA-2026-61581.html",
-            "https://errata.rockylinux.org/RLSA-2026:61586",
+            "https://errata.rockylinux.org/RLSA-2026:70390",
             "https://linux.oracle.com/cve/CVE-2026-18477.html",
             "https://linux.oracle.com/errata/ELSA-2026-70390.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-18477",
+            "https://ubuntu.com/security/notices/USN-9755-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-18477"
           ],
           "PublishedDate": "2026-08-03T17:16:33.897Z",
@@ -12985,7 +13793,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "UID": "9bddbc36b595eb6"
           },
           "InstalledVersion": "1.35+dfsg-3ubuntu0.4",
-          "Status": "affected",
+          "FixedVersion": "1.35+dfsg-3ubuntu0.5",
+          "Status": "fixed",
           "Layer": {
             "Digest": "sha256:4bc8c4932613eba7f65c8d04038bcf53d964f6095acbb0afb3d47ffe059c83fb",
             "DiffID": "sha256:75fe19a090cfc05d1c870fa7b288e1448a535750ef50d5a7216a94de0b37722c"
@@ -13033,18 +13842,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2455360",
             "https://bugzilla.redhat.com/2509735",
             "https://bugzilla.redhat.com/2509843",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2379592",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2455360",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2509735",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2509843",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-45582",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18477",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18508",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5704",
             "https://errata.almalinux.org/9/ALSA-2026-61581.html",
-            "https://errata.rockylinux.org/RLSA-2026:61586",
+            "https://errata.rockylinux.org/RLSA-2026:70390",
             "https://linux.oracle.com/cve/CVE-2026-18508.html",
             "https://linux.oracle.com/errata/ELSA-2026-70390.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-18508",
+            "https://ubuntu.com/security/notices/USN-9755-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-18508"
           ],
           "PublishedDate": "2026-08-03T16:16:28.387Z",
@@ -13081,6 +13893,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "azure": 2,
             "bottlerocket": 3,
             "oracle-oval": 3,
@@ -13197,6 +14010,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/security/cve/CVE-2026-85091",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://gist.github.com/thesmartshadow/e0b9481792afb7c31e86fee1ff084490",
             "https://github.com/advisories/GHSA-g5fp-32jq-cfw2",
             "https://github.com/madler/zlib",
@@ -13205,11 +14019,12 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://github.com/madler/zlib/commit/df84af25dc1942490e1d1c899a07619152a46148",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-85091",
             "https://ubuntu.com/security/notices/USN-8954-1",
+            "https://ubuntu.com/security/notices/USN-9716-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-85091",
             "https://www.vulncheck.com/advisories/zlib-1.3.1.2-through-1.3.2-heap-buffer-overflow-via-gz-vacate"
           ],
           "PublishedDate": "2026-09-03T13:06:20.573Z",
-          "LastModifiedDate": "2026-11-13T15:17:56.49Z"
+          "LastModifiedDate": "2026-12-08T13:20:58.803Z"
         }
       ]
     },
@@ -14054,6 +14869,88 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "LastModifiedDate": "2026-11-04T17:17:38.33Z"
         },
         {
+          "VulnerabilityID": "CVE-2026-97044",
+          "VendorIDs": [
+            "GO-2026-7051"
+          ],
+          "PkgID": "golang.org/x/net@v0.60.0",
+          "PkgName": "golang.org/x/net",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/golang.org/x/net@v0.60.0",
+            "UID": "bc2bd331c0389c67"
+          },
+          "InstalledVersion": "v0.60.0",
+          "FixedVersion": "0.64.0",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ea32d984faefa38848520b2c3b0f34853de96deb747b1797d6def3b0d57472b3",
+            "DiffID": "sha256:a699e41f4c9c8e7659aa3fbfef3d48a62a3961859d2b6ab02981e18c581a2dab"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97044",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:ab2507c2c0b16e71eba1b35496adb16325172d654d45d00b28308ade779a9e1b",
+          "Title": "Conversion of Unicode hostnames to ASCII did not limit the maximum siz ...",
+          "Description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+          "Severity": "UNKNOWN",
+          "References": [
+            "https://advisory.echohq.com/cve/CVE-2026-97044",
+            "https://go.dev/cl/851666",
+            "https://go.dev/cl/851765",
+            "https://go.dev/cl/868821",
+            "https://go.dev/cl/868822",
+            "https://go.dev/issue/82374",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://pkg.go.dev/vuln/GO-2026-7051"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.41Z",
+          "LastModifiedDate": "2026-12-10T22:21:08.41Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97047",
+          "VendorIDs": [
+            "GO-2026-7052"
+          ],
+          "PkgID": "golang.org/x/net@v0.60.0",
+          "PkgName": "golang.org/x/net",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/golang.org/x/net@v0.60.0",
+            "UID": "bc2bd331c0389c67"
+          },
+          "InstalledVersion": "v0.60.0",
+          "FixedVersion": "0.64.0",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ea32d984faefa38848520b2c3b0f34853de96deb747b1797d6def3b0d57472b3",
+            "DiffID": "sha256:a699e41f4c9c8e7659aa3fbfef3d48a62a3961859d2b6ab02981e18c581a2dab"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97047",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:b3275a20d01515a4181f5322c5bb750f0137175ae1a3bceacc526f0181d00821",
+          "Title": "A malicious backend returning a very large number of trailers could ca ...",
+          "Description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+          "Severity": "UNKNOWN",
+          "References": [
+            "https://advisory.echohq.com/cve/CVE-2026-97047",
+            "https://go.dev/cl/862201",
+            "https://go.dev/cl/868107",
+            "https://go.dev/cl/868481",
+            "https://go.dev/cl/868821",
+            "https://go.dev/issue/82948",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://pkg.go.dev/vuln/GO-2026-7052"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.54Z",
+          "LastModifiedDate": "2026-12-10T22:21:08.54Z"
+        },
+        {
           "VulnerabilityID": "CVE-2026-111943",
           "VendorIDs": [
             "GO-2026-6809"
@@ -14105,34 +15002,22 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/10/20/29",
+            "https://access.redhat.com/errata/RHSA-2026:95638",
             "https://access.redhat.com/errata/RHSA-2026:98539",
-            "https://access.redhat.com/errata/RHSA-2026:98610",
             "https://access.redhat.com/security/cve/CVE-2026-111943",
             "https://bugzilla.redhat.com/2556068",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98539.html",
-            "https://errata.rockylinux.org/RLSA-2026:98610",
+            "https://errata.rockylinux.org/RLSA-2026:95638",
             "https://github.com/golang/go/issues/82345",
             "https://go.dev/cl/851047",
             "https://go.dev/issue/82345",
             "https://groups.google.com/g/golang-announce/c/66pojueaQek",
             "https://groups.google.com/g/golang-nuts/c/K22sG2AYnKU",
             "https://linux.oracle.com/cve/CVE-2026-111943.html",
-            "https://linux.oracle.com/errata/ELSA-2026-98610.html",
+            "https://linux.oracle.com/errata/ELSA-2026-99613.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-111943",
             "https://pkg.go.dev/vuln/GO-2026-6809",
             "https://www.cve.org/CVERecord?id=CVE-2026-111943"
@@ -14193,7 +15078,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102586",
-            "https://access.redhat.com/errata/RHSA-2026:102587",
+            "https://access.redhat.com/errata/RHSA-2026:102592",
             "https://access.redhat.com/security/cve/CVE-2026-97054",
             "https://bugzilla.redhat.com/2571442",
             "https://bugzilla.redhat.com/2571443",
@@ -14233,7 +15118,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97043",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97054",
             "https://errata.almalinux.org/9/ALSA-2026-102586.html",
-            "https://errata.rockylinux.org/RLSA-2026:102587",
+            "https://errata.rockylinux.org/RLSA-2026:102592",
             "https://go.dev/cl/862185",
             "https://go.dev/issue/82563",
             "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM",
@@ -14245,6 +15130,201 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "PublishedDate": "2026-11-11T05:19:58.943Z",
           "LastModifiedDate": "2026-11-16T16:17:56.29Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97044",
+          "VendorIDs": [
+            "GO-2026-7051"
+          ],
+          "PkgID": "stdlib@v1.26.9",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.9",
+            "UID": "4e86a519319fbc00"
+          },
+          "InstalledVersion": "v1.26.9",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ea32d984faefa38848520b2c3b0f34853de96deb747b1797d6def3b0d57472b3",
+            "DiffID": "sha256:a699e41f4c9c8e7659aa3fbfef3d48a62a3961859d2b6ab02981e18c581a2dab"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97044",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:3ba019b3b29f807648b2bb69ea09cdb3e37996382ac556a941d96ff746363ceb",
+          "Title": "Conversion of Unicode hostnames to ASCII did not limit the maximum siz ...",
+          "Description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+          "Severity": "UNKNOWN",
+          "References": [
+            "https://advisory.echohq.com/cve/CVE-2026-97044",
+            "https://go.dev/cl/851666",
+            "https://go.dev/cl/851765",
+            "https://go.dev/cl/868821",
+            "https://go.dev/cl/868822",
+            "https://go.dev/issue/82374",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://pkg.go.dev/vuln/GO-2026-7051"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.41Z",
+          "LastModifiedDate": "2026-12-10T22:21:08.41Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97047",
+          "VendorIDs": [
+            "GO-2026-7052"
+          ],
+          "PkgID": "stdlib@v1.26.9",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.9",
+            "UID": "4e86a519319fbc00"
+          },
+          "InstalledVersion": "v1.26.9",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ea32d984faefa38848520b2c3b0f34853de96deb747b1797d6def3b0d57472b3",
+            "DiffID": "sha256:a699e41f4c9c8e7659aa3fbfef3d48a62a3961859d2b6ab02981e18c581a2dab"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97047",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:eca1aee5bd2e2478c30a566857d676f46a130b93c3c5bbfa5461844b89140dc7",
+          "Title": "A malicious backend returning a very large number of trailers could ca ...",
+          "Description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+          "Severity": "UNKNOWN",
+          "References": [
+            "https://advisory.echohq.com/cve/CVE-2026-97047",
+            "https://go.dev/cl/862201",
+            "https://go.dev/cl/868107",
+            "https://go.dev/cl/868481",
+            "https://go.dev/cl/868821",
+            "https://go.dev/issue/82948",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://pkg.go.dev/vuln/GO-2026-7052"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.54Z",
+          "LastModifiedDate": "2026-12-10T22:21:08.54Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97048",
+          "VendorIDs": [
+            "GO-2026-7037"
+          ],
+          "PkgID": "stdlib@v1.26.9",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.9",
+            "UID": "4e86a519319fbc00"
+          },
+          "InstalledVersion": "v1.26.9",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ea32d984faefa38848520b2c3b0f34853de96deb747b1797d6def3b0d57472b3",
+            "DiffID": "sha256:a699e41f4c9c8e7659aa3fbfef3d48a62a3961859d2b6ab02981e18c581a2dab"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97048",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:5a5c77662c950fcfe7e0d3d9788449e8de8b4be0c9845e246c1af8e33a0ff0c2",
+          "Title": "A maliciously-crafted Content-Type or Content-Disposition header could ...",
+          "Description": "A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.",
+          "Severity": "UNKNOWN",
+          "References": [
+            "https://go.dev/cl/870223",
+            "https://go.dev/issue/83243",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://pkg.go.dev/vuln/GO-2026-7037"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.653Z",
+          "LastModifiedDate": "2026-12-10T22:21:08.653Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97049",
+          "VendorIDs": [
+            "GO-2026-7039"
+          ],
+          "PkgID": "stdlib@v1.26.9",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.9",
+            "UID": "4e86a519319fbc00"
+          },
+          "InstalledVersion": "v1.26.9",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ea32d984faefa38848520b2c3b0f34853de96deb747b1797d6def3b0d57472b3",
+            "DiffID": "sha256:a699e41f4c9c8e7659aa3fbfef3d48a62a3961859d2b6ab02981e18c581a2dab"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97049",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:beeedf02b1a1a5da584a888c5d4de5f1d66699f7e2f6b954269567b5be1b1dc7",
+          "Title": "A Content-Disposition header containing a small field and/or file name ...",
+          "Description": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.",
+          "Severity": "UNKNOWN",
+          "References": [
+            "https://go.dev/cl/870224",
+            "https://go.dev/issue/83244",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://pkg.go.dev/vuln/GO-2026-7039"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.75Z",
+          "LastModifiedDate": "2026-12-10T22:21:08.75Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97053",
+          "VendorIDs": [
+            "GO-2026-7049"
+          ],
+          "PkgID": "stdlib@v1.26.9",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.9",
+            "UID": "4e86a519319fbc00"
+          },
+          "InstalledVersion": "v1.26.9",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ea32d984faefa38848520b2c3b0f34853de96deb747b1797d6def3b0d57472b3",
+            "DiffID": "sha256:a699e41f4c9c8e7659aa3fbfef3d48a62a3961859d2b6ab02981e18c581a2dab"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97053",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:4a36b9056926d37f64eff8a4176e2cb7df6647e65b6d5b66b75caee15a4ccbeb",
+          "Title": "Under certain circumstances, an HTTPS proxy could observe the content  ...",
+          "Description": "Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.",
+          "Severity": "UNKNOWN",
+          "References": [
+            "https://go.dev/cl/865664",
+            "https://go.dev/cl/865947",
+            "https://go.dev/cl/867325",
+            "https://go.dev/issue/83349",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://pkg.go.dev/vuln/GO-2026-7049"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.98Z",
+          "LastModifiedDate": "2026-12-10T22:21:08.98Z"
         }
       ]
     }
