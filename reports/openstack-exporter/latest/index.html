@@ -418,8 +418,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
   "Trivy": {
     "Version": "0.70.0"
   },
-  "ReportID": "01a27566-c624-750b-97ad-ae678f736191",
-  "CreatedAt": "2026-12-14T16:33:19.396332334Z",
+  "ReportID": "01a2979f-9181-7498-8173-a9a4b485c0d6",
+  "CreatedAt": "2026-12-21T08:02:26.817302375Z",
   "ArtifactID": "sha256:4f3d5e03b3c2e6a4d4939e59c36135383dac2f1b460bdeb654403cf4ee8b3ea8",
   "ArtifactName": "ghcr.io/cloudification-io/openstack-exporter@sha256:3234719755931153fe29d3adc45c86a37bf5e7b96763fb8a43f1fc76ac74adde",
   "ArtifactType": "container_image",
@@ -2462,7 +2462,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:110773",
             "https://access.redhat.com/errata/RHSA-2026:110819",
             "https://access.redhat.com/security/cve/CVE-2026-136270",
             "https://bugzilla.redhat.com/2564231",
@@ -2473,7 +2472,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
             "https://errata.almalinux.org/9/ALSA-2026-110819.html",
-            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://errata.rockylinux.org/RLSA-2026:110819",
             "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u",
             "https://linux.oracle.com/cve/CVE-2026-136270.html",
             "https://linux.oracle.com/errata/ELSA-2026-110775.html",
@@ -2484,7 +2483,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://www.cve.org/CVERecord?id=CVE-2026-136270"
           ],
           "PublishedDate": "2026-12-08T18:22:36.737Z",
-          "LastModifiedDate": "2026-12-11T18:23:09.797Z"
+          "LastModifiedDate": "2026-12-18T23:22:45.91Z"
         },
         {
           "VulnerabilityID": "CVE-2026-115819",
@@ -2735,7 +2734,135 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://www.cve.org/CVERecord?id=CVE-2026-145112"
           ],
           "PublishedDate": "2026-12-08T22:19:36.383Z",
-          "LastModifiedDate": "2026-12-11T18:23:59.657Z"
+          "LastModifiedDate": "2026-12-18T23:22:45.91Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-146837",
+          "PkgID": "libc6@2.41-12+deb13u5",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5?arch=amd64\u0026distro=debian-13.8",
+            "UID": "ac3a71609adf550b"
+          },
+          "InstalledVersion": "2.41-12+deb13u5",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2bbca3501723600c3ece1ece8f9cda2ba3247c78d36e247516a41915d07084c0",
+            "DiffID": "sha256:eb7b5a19da3099c4f80908ddbf7078de1af8539077af1101c19e1eb587795ca4"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146837",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:5aefc27748bc230cc1c5d6d218fc0f420b5596f3f0e7f103913b6e5baafb306c",
+          "Title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
+          "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-23"
+          ],
+          "VendorSeverity": {
+            "ubuntu": 2
+          },
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35137",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD",
+            "https://www.cve.org/CVERecord?id=CVE-2026-146837"
+          ],
+          "PublishedDate": "2026-12-08T22:19:36.537Z",
+          "LastModifiedDate": "2026-12-18T23:22:45.91Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-146838",
+          "PkgID": "libc6@2.41-12+deb13u5",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5?arch=amd64\u0026distro=debian-13.8",
+            "UID": "ac3a71609adf550b"
+          },
+          "InstalledVersion": "2.41-12+deb13u5",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2bbca3501723600c3ece1ece8f9cda2ba3247c78d36e247516a41915d07084c0",
+            "DiffID": "sha256:eb7b5a19da3099c4f80908ddbf7078de1af8539077af1101c19e1eb587795ca4"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146838",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:dff5fbf035948f75bbdc7099e1b61b9056a315acde906b19c1f34db4b0bb929b",
+          "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
+          "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "oracle-oval": 3,
+            "ubuntu": 2
+          },
+          "References": [
+            "https://linux.oracle.com/cve/CVE-2026-146838.html",
+            "https://linux.oracle.com/errata/ELSA-2026-116484.html",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD",
+            "https://www.cve.org/CVERecord?id=CVE-2026-146838"
+          ],
+          "PublishedDate": "2026-12-08T23:18:29.59Z",
+          "LastModifiedDate": "2026-12-18T23:22:45.91Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-148716",
+          "PkgID": "libc6@2.41-12+deb13u5",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5?arch=amd64\u0026distro=debian-13.8",
+            "UID": "ac3a71609adf550b"
+          },
+          "InstalledVersion": "2.41-12+deb13u5",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2bbca3501723600c3ece1ece8f9cda2ba3247c78d36e247516a41915d07084c0",
+            "DiffID": "sha256:eb7b5a19da3099c4f80908ddbf7078de1af8539077af1101c19e1eb587795ca4"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-148716",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:f03be589c13a130c4731246672cd54c611da26c8ba672bd19e9df09b2ed6b7d9",
+          "Title": "glibc: glibc: Denial of Service via malformed DNS response handling",
+          "Description": "An application processing a crafted response from a compromised DNS server with RES_NOAAAA set in the GNU C Library versions 2.36 or later may potentially crash due to a read beyond buffer bounds.\n\nThe __res_noaaaa internal function assumes a well formed DNS response and when it does not receive one, it fails to set its input `result` length variable, leaving it uninitialized.  Subsequently, result processing internal routines may assume an incorrect response buffer length due to that variable being either uninitialized or stale and potentially read beyond the response buffer.  Information from these reads is not user-available, so the worst case impact is an application crash.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-126"
+          ],
+          "VendorSeverity": {
+            "redhat": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:L",
+              "V3Score": 6.5
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/12/12/4",
+            "https://access.redhat.com/security/cve/CVE-2026-148716",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-148716",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=CVE-2026-148716",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0037;hb=HEAD",
+            "https://www.cve.org/CVERecord?id=CVE-2026-148716"
+          ],
+          "PublishedDate": "2026-12-11T22:18:18.61Z",
+          "LastModifiedDate": "2026-12-18T23:22:45.91Z"
         },
         {
           "VulnerabilityID": "CVE-2026-84243",
@@ -2784,7 +2911,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:110773",
             "https://access.redhat.com/errata/RHSA-2026:110819",
             "https://access.redhat.com/security/cve/CVE-2026-84243",
             "https://bugzilla.redhat.com/2564231",
@@ -2795,7 +2921,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
             "https://errata.almalinux.org/9/ALSA-2026-110819.html",
-            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://errata.rockylinux.org/RLSA-2026:110819",
             "https://inbox.sourceware.org/libc-alpha/20261012112453.47383-1-avinal.xlvii@gmail.com",
             "https://linux.oracle.com/cve/CVE-2026-84243.html",
             "https://linux.oracle.com/errata/ELSA-2026-110775.html",
@@ -3322,109 +3448,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "LastModifiedDate": "2026-11-23T16:22:17.953Z"
         },
         {
-          "VulnerabilityID": "CVE-2026-146837",
-          "PkgID": "libc6@2.41-12+deb13u5",
-          "PkgName": "libc6",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5?arch=amd64\u0026distro=debian-13.8",
-            "UID": "ac3a71609adf550b"
-          },
-          "InstalledVersion": "2.41-12+deb13u5",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:2bbca3501723600c3ece1ece8f9cda2ba3247c78d36e247516a41915d07084c0",
-            "DiffID": "sha256:eb7b5a19da3099c4f80908ddbf7078de1af8539077af1101c19e1eb587795ca4"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:5aefc27748bc230cc1c5d6d218fc0f420b5596f3f0e7f103913b6e5baafb306c",
-          "Title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "Severity": "UNKNOWN",
-          "CweIDs": [
-            "CWE-23"
-          ],
-          "References": [
-            "https://sourceware.org/bugzilla/show_bug.cgi?id=35137",
-            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD"
-          ],
-          "PublishedDate": "2026-12-08T22:19:36.537Z",
-          "LastModifiedDate": "2026-12-11T18:24:10.93Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-146838",
-          "PkgID": "libc6@2.41-12+deb13u5",
-          "PkgName": "libc6",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5?arch=amd64\u0026distro=debian-13.8",
-            "UID": "ac3a71609adf550b"
-          },
-          "InstalledVersion": "2.41-12+deb13u5",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:2bbca3501723600c3ece1ece8f9cda2ba3247c78d36e247516a41915d07084c0",
-            "DiffID": "sha256:eb7b5a19da3099c4f80908ddbf7078de1af8539077af1101c19e1eb587795ca4"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:dff5fbf035948f75bbdc7099e1b61b9056a315acde906b19c1f34db4b0bb929b",
-          "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "Severity": "UNKNOWN",
-          "CweIDs": [
-            "CWE-122"
-          ],
-          "References": [
-            "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
-            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD"
-          ],
-          "PublishedDate": "2026-12-08T23:18:29.59Z",
-          "LastModifiedDate": "2026-12-11T18:24:11.063Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-148716",
-          "PkgID": "libc6@2.41-12+deb13u5",
-          "PkgName": "libc6",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5?arch=amd64\u0026distro=debian-13.8",
-            "UID": "ac3a71609adf550b"
-          },
-          "InstalledVersion": "2.41-12+deb13u5",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:2bbca3501723600c3ece1ece8f9cda2ba3247c78d36e247516a41915d07084c0",
-            "DiffID": "sha256:eb7b5a19da3099c4f80908ddbf7078de1af8539077af1101c19e1eb587795ca4"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-148716",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:f03be589c13a130c4731246672cd54c611da26c8ba672bd19e9df09b2ed6b7d9",
-          "Title": "An application processing a crafted response from a compromised DNS se ...",
-          "Description": "An application processing a crafted response from a compromised DNS server with RES_NOAAAA set in the GNU C Library versions 2.36 or later may potentially crash due to a read beyond buffer bounds.\n\nThe __res_noaaaa internal function assumes a well formed DNS response and when it does not receive one, it fails to set its input `result` length variable, leaving it uninitialized.  Subsequently, result processing internal routines may assume an incorrect response buffer length due to that variable being either uninitialized or stale and potentially read beyond the response buffer.  Information from these reads is not user-available, so the worst case impact is an application crash.",
-          "Severity": "UNKNOWN",
-          "CweIDs": [
-            "CWE-126"
-          ],
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/12/12/4",
-            "https://sourceware.org/bugzilla/show_bug.cgi?id=CVE-2026-148716",
-            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0037;hb=HEAD"
-          ],
-          "PublishedDate": "2026-12-11T22:18:18.61Z",
-          "LastModifiedDate": "2026-12-12T07:17:42.817Z"
-        },
-        {
           "VulnerabilityID": "CVE-2026-107494",
           "VendorIDs": [
             "DSA-6682-1"
@@ -3476,7 +3499,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-107494",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -3519,15 +3541,15 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-9x26-7724-x23j",
             "https://github.com/openssl/openssl/commit/734c6cd7444bdbf589bfec917e47598c1b21ddd3",
             "https://github.com/openssl/openssl/commit/c94e74a0d6273109ac86ad98ce42354c60499d1d",
             "https://github.com/openssl/openssl/commit/dec00b87a89e8f81cef0e50cbbecdfad4d377849",
             "https://github.com/openssl/openssl/pull/33544",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-107494.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
             "https://openssl-library.org/news/secadv/20261124.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -3588,7 +3610,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-124709",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -3631,14 +3652,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-v2xh-2vwr-xq7g",
             "https://github.com/openssl/openssl/commit/22291a6af12f158fbb13bfbd572a33dbdbf290d2",
             "https://github.com/openssl/openssl/commit/ead311df1037e7994a6d86c7e862d71ad59c52c7",
             "https://github.com/openssl/openssl/commit/f3acb0a3328046741479482c51cec815839e1b05",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-124709.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
             "https://openssl-library.org/news/secadv/20261117.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -3701,7 +3722,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-107496",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -3744,14 +3764,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-vv67-6crp-mvmp",
             "https://github.com/openssl/openssl/commit/36e15b618decdff1b116eead6747718e6e729ad2",
             "https://github.com/openssl/openssl/commit/a0051cfe699bf5a047bc1c4faef65f80f7987366",
             "https://github.com/openssl/openssl/commit/a8531368ddb1f86d2a2782a8b693926bb67b59e7",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-107496.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-107496",
             "https://openssl-library.org/news/secadv/20261110.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -3813,7 +3833,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-121482",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -3856,15 +3875,15 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-frqh-hqg8-j36v",
             "https://github.com/openssl/openssl/commit/14a9f9ad6e8a17437fb75545f33e4fc56e9d41f6",
             "https://github.com/openssl/openssl/commit/468c287cf451a834b370b69ab321b8ffdfac23aa",
             "https://github.com/openssl/openssl/commit/c37874e29c43e86f5ed94d02275f1c31cf68afb3",
             "https://github.com/openssl/openssl/pull/33546",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-121482.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-121482",
             "https://openssl-library.org/news/secadv/20261124.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -3925,7 +3944,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-35190",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -3968,14 +3986,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-r3mj-hq6x-h82q",
             "https://github.com/openssl/openssl/commit/9491b0d9cc7950af1f3dc89499bd5433b9cd4f43",
             "https://github.com/openssl/openssl/commit/9a812981b927c5714b7c2e5d138618105cea2152",
             "https://github.com/openssl/openssl/commit/ade64619df04056b3e5fd1c1befe9425a7c80eb6",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-35190.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-35190",
             "https://openssl-library.org/news/secadv/20261117.txt",
             "https://www.cve.org/CVERecord?id=CVE-2026-35190"
@@ -4035,7 +4053,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-84786",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -4078,15 +4095,15 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-fwhc-6r4g-7gqw",
             "https://github.com/openssl/openssl/commit/1ad851363d5b8588b0d40edcc045fd633e93f0c2",
             "https://github.com/openssl/openssl/commit/a7e57082ccb27330a42f5f116a4e125b13bdcfef",
             "https://github.com/openssl/openssl/commit/fecc9ee387f3be48afdaced3aeef243dc1566aab",
             "https://github.com/openssl/openssl/pull/33634",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-84786.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-84786",
             "https://openssl-library.org/news/secadv/20261124.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -4143,7 +4160,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-95690",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -4186,15 +4202,15 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-g3cx-p9rc-jf32",
             "https://github.com/openssl/openssl/pull/33620",
             "https://github.com/openssl/openssl/pull/33620%20%28master%2C%204.1%20branch%29",
             "https://github.com/openssl/openssl/pull/33729",
             "https://github.com/openssl/openssl/pull/33729%20%284.0%2C%203.5%20branch%29",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-95690.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-95690",
             "https://www.cve.org/CVERecord?id=CVE-2026-95690"
           ],
@@ -4253,7 +4269,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-95691",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -4296,14 +4311,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-q8c3-jq6j-fc5f",
             "https://github.com/openssl/openssl/commit/dd90ceb99a3c2ddba336bb4a00be9ebabd84c2a1",
             "https://github.com/openssl/openssl/commit/ec9d4de9d03989b29db5a3d7efdb4c285deaf386",
             "https://github.com/openssl/openssl/commit/f6244675833e097c2429a40d1b206d95385bd42f",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-95691.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-95691",
             "https://openssl-library.org/news/secadv/20261110.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -4365,7 +4380,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-95692",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -4408,14 +4422,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-529p-7xq5-2rq6",
             "https://github.com/openssl/openssl/commit/257a3427aa0ef8d9dd2ef5b3e2d1c021a221b116",
             "https://github.com/openssl/openssl/commit/510872388f5d145cf870868b3d288a23822cb776",
             "https://github.com/openssl/openssl/commit/70a47ac78b6f3be1b22fb1551bd0bfcff4f29613",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-95692.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-95692",
             "https://openssl-library.org/news/secadv/20261110.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -4478,7 +4492,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-107493",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -4521,14 +4534,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-jvvm-vvmf-jf3r",
             "https://github.com/openssl/openssl/commit/0486dfadfec558e1808f59d35a8d79e541c4e7d7",
             "https://github.com/openssl/openssl/commit/c57a5ccf0c060755b5494a6870922b7c6cdd7dd8",
             "https://github.com/openssl/openssl/commit/c8f6d04f8e6d40b1bf83334e4a2ec9daf5943a3d",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-107493.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-107493",
             "https://openssl-library.org/news/secadv/20261117.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -4692,7 +4705,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-84785",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -4735,14 +4747,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-p7pj-vwgw-498c",
             "https://github.com/openssl/openssl/commit/05bfccf68184665b989dc7001fc5f1f885f84194",
             "https://github.com/openssl/openssl/commit/7a14b6e410c881365881596231ea6f88e7d27c6e",
             "https://github.com/openssl/openssl/commit/fead004f52d6e5efffa62019ea451218c0aa79e9",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-84785.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-84785",
             "https://openssl-library.org/news/secadv/20261124.txt",
             "https://www.cve.org/CVERecord?id=CVE-2026-84785"
@@ -4803,7 +4815,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-88822",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -4846,14 +4857,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-m2vh-6qf5-47p9",
             "https://github.com/openssl/openssl/commit/1a73dc590cbad62d6f0329ea4779eadaa8d8fd75",
             "https://github.com/openssl/openssl/commit/7b4f5344aa0401e7b777640050b5257ed2a70e88",
             "https://github.com/openssl/openssl/commit/911eee8eb7550b95a206f1ad8cbdb986098982f3",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-88822.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-88822",
             "https://openssl-library.org/news/secadv/20261110.txt",
             "https://www.cve.org/CVERecord?id=CVE-2026-88822"
@@ -4914,7 +4925,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:111466",
-            "https://access.redhat.com/errata/RHSA-2026:111468",
             "https://access.redhat.com/security/cve/CVE-2026-88823",
             "https://bugzilla.redhat.com/2570341",
             "https://bugzilla.redhat.com/2570545",
@@ -4957,14 +4967,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
             "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://errata.rockylinux.org/RLSA-2026:111466",
             "https://github.com/advisories/GHSA-mwpv-32cf-mj9v",
             "https://github.com/openssl/openssl/commit/159e1de0c448d7b9f09ad768c8e141def4aa1eb4",
             "https://github.com/openssl/openssl/commit/2f5fc833ff9b5bfe00b32f8b5c74f73c5773c682",
             "https://github.com/openssl/openssl/commit/6747b1a278816dd7db46438040a70b0b5e5e0a90",
-            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://issues.redhat.com/browse/RHEL-289840",
             "https://linux.oracle.com/cve/CVE-2026-88823.html",
-            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://linux.oracle.com/errata/ELSA-2026-500743.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-88823",
             "https://openssl-library.org/news/secadv/20261110.txt",
             "https://ubuntu.com/security/notices/USN-9466-1",
@@ -5580,10 +5590,26 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "URL": "https://pkg.go.dev/vuln/"
           },
           "Fingerprint": "sha256:7e7a3aa54cd7b1b5d9c970009153c14e8126ffa019fb9cbc802bf3704f116857",
-          "Title": "Conversion of Unicode hostnames to ASCII did not limit the maximum siz ...",
+          "Title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion",
           "Description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
-          "Severity": "UNKNOWN",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
           "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-97044",
             "https://advisory.echohq.com/cve/CVE-2026-97044",
             "https://go.dev/cl/851666",
             "https://go.dev/cl/851765",
@@ -5591,10 +5617,14 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://go.dev/cl/868822",
             "https://go.dev/issue/82374",
             "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
-            "https://pkg.go.dev/vuln/GO-2026-7051"
+            "https://linux.oracle.com/cve/CVE-2026-97044.html",
+            "https://linux.oracle.com/errata/ELSA-2026-115888.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97044",
+            "https://pkg.go.dev/vuln/GO-2026-7051",
+            "https://www.cve.org/CVERecord?id=CVE-2026-97044"
           ],
           "PublishedDate": "2026-12-10T22:21:08.41Z",
-          "LastModifiedDate": "2026-12-10T22:21:08.41Z"
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
         },
         {
           "VulnerabilityID": "CVE-2026-97047",
@@ -5623,7 +5653,15 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           "Fingerprint": "sha256:7f722d05370016d37b0329a7e6d0d0d6abe8d565e37a6d1d2dd93ce398702766",
           "Title": "A malicious backend returning a very large number of trailers could ca ...",
           "Description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
-          "Severity": "UNKNOWN",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-407"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "azure": 2,
+            "oracle-oval": 3
+          },
           "References": [
             "https://advisory.echohq.com/cve/CVE-2026-97047",
             "https://go.dev/cl/862201",
@@ -5632,10 +5670,13 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://go.dev/cl/868821",
             "https://go.dev/issue/82948",
             "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97047.html",
+            "https://linux.oracle.com/errata/ELSA-2026-115888.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97047",
             "https://pkg.go.dev/vuln/GO-2026-7052"
           ],
           "PublishedDate": "2026-12-10T22:21:08.54Z",
-          "LastModifiedDate": "2026-12-10T22:21:08.54Z"
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
         },
         {
           "VulnerabilityID": "CVE-2026-111943",
@@ -5689,7 +5730,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/10/20/29",
-            "https://access.redhat.com/errata/RHSA-2026:95638",
             "https://access.redhat.com/errata/RHSA-2026:98539",
             "https://access.redhat.com/security/cve/CVE-2026-111943",
             "https://bugzilla.redhat.com/2556068",
@@ -5697,7 +5737,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
             "https://errata.almalinux.org/9/ALSA-2026-98539.html",
-            "https://errata.rockylinux.org/RLSA-2026:95638",
+            "https://errata.rockylinux.org/RLSA-2026:98539",
             "https://github.com/golang/go/issues/82345",
             "https://go.dev/cl/851047",
             "https://go.dev/issue/82345",
@@ -5764,7 +5804,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:67161",
             "https://access.redhat.com/errata/RHSA-2026:98502",
             "https://access.redhat.com/security/cve/CVE-2026-33818",
             "https://bugzilla.redhat.com/2515815",
@@ -5775,14 +5814,22 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2548341",
             "https://bugzilla.redhat.com/2556068",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515820",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98502.html",
-            "https://errata.rockylinux.org/RLSA-2026:67161",
+            "https://errata.rockylinux.org/RLSA-2026:98502",
             "https://github.com/golang/go/issues/80405",
             "https://go.dev/cl/814980",
             "https://go.dev/issue/80405",
@@ -6007,10 +6054,13 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2515838",
             "https://bugzilla.redhat.com/2515839",
             "https://bugzilla.redhat.com/2515840",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2315719",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2341751",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2456333",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2456339",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2467809",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2467820",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2467822",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2480756",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2484204",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515820",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
@@ -6018,18 +6068,21 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515840",
             "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-45336",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-9355",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-32280",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-32281",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33811",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39820",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39821",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42499",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42504",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56858",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56859",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
             "https://errata.almalinux.org/9/ALSA-2026-65153.html",
-            "https://errata.rockylinux.org/RLSA-2026:66016",
+            "https://errata.rockylinux.org/RLSA-2026:65886",
             "https://go.dev/cl/767220",
             "https://go.dev/cl/796421",
             "https://go.dev/issue/78760",
@@ -6159,7 +6212,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:66016",
             "https://access.redhat.com/errata/RHSA-2026:98502",
             "https://access.redhat.com/security/cve/CVE-2026-56853",
             "https://bugzilla.redhat.com/2515815",
@@ -6169,29 +6221,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2548336",
             "https://bugzilla.redhat.com/2548341",
             "https://bugzilla.redhat.com/2556068",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2315719",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2341751",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2467820",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2480756",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515820",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515838",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515840",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-45336",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-9355",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39820",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39821",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56858",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56859",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98502.html",
-            "https://errata.rockylinux.org/RLSA-2026:66016",
+            "https://errata.rockylinux.org/RLSA-2026:98502",
             "https://go.dev/cl/795540",
             "https://go.dev/issue/80205",
             "https://groups.google.com/g/golang-announce/c/94pEornpRlI",
@@ -6255,37 +6301,33 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:66016",
             "https://access.redhat.com/errata/RHSA-2026:98449",
+            "https://access.redhat.com/errata/RHSA-2026:98479",
             "https://access.redhat.com/security/cve/CVE-2026-56858",
             "https://bugzilla.redhat.com/2515815",
             "https://bugzilla.redhat.com/2515820",
             "https://bugzilla.redhat.com/2515827",
             "https://bugzilla.redhat.com/2515838",
             "https://bugzilla.redhat.com/2515839",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2315719",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2341751",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2467820",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2480756",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515820",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515838",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515840",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548344",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-45336",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-9355",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39820",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39821",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56858",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56859",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98449.html",
-            "https://errata.rockylinux.org/RLSA-2026:66016",
+            "https://errata.rockylinux.org/RLSA-2026:98479",
             "https://go.dev/cl/807100",
             "https://go.dev/issue/80435",
             "https://groups.google.com/g/golang-announce/c/94pEornpRlI",
@@ -6350,8 +6392,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:66016",
             "https://access.redhat.com/errata/RHSA-2026:98447",
+            "https://access.redhat.com/errata/RHSA-2026:98454",
             "https://access.redhat.com/security/cve/CVE-2026-56859",
             "https://bugzilla.redhat.com/2467809",
             "https://bugzilla.redhat.com/2515815",
@@ -6359,29 +6401,41 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2515838",
             "https://bugzilla.redhat.com/2515839",
             "https://bugzilla.redhat.com/2515840",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2315719",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2341751",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2467820",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2480756",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2477246",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2477262",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2499061",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2499062",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515820",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515838",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515840",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2527474",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548344",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-45336",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-9355",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-15815",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33376",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33377",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33382",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39820",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39821",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56858",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56859",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8609",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98447.html",
-            "https://errata.rockylinux.org/RLSA-2026:66016",
+            "https://errata.rockylinux.org/RLSA-2026:98454",
             "https://github.com/golang/go/issues/80481",
             "https://go.dev/cl/803320",
             "https://go.dev/issue/80481",
@@ -6447,19 +6501,29 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:67161",
             "https://access.redhat.com/errata/RHSA-2026:98451",
+            "https://access.redhat.com/errata/RHSA-2026:98479",
             "https://access.redhat.com/security/cve/CVE-2026-56860",
             "https://bugzilla.redhat.com/2515820",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515820",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515838",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548344",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56858",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98451.html",
-            "https://errata.rockylinux.org/RLSA-2026:67161",
+            "https://errata.rockylinux.org/RLSA-2026:98479",
             "https://go.dev/cl/803681",
             "https://go.dev/issue/80494",
             "https://groups.google.com/g/golang-announce/c/94pEornpRlI",
@@ -6524,7 +6588,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:67161",
             "https://access.redhat.com/errata/RHSA-2026:98502",
             "https://access.redhat.com/security/cve/CVE-2026-56862",
             "https://bugzilla.redhat.com/2515815",
@@ -6535,14 +6598,22 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2548341",
             "https://bugzilla.redhat.com/2556068",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2515820",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98502.html",
-            "https://errata.rockylinux.org/RLSA-2026:67161",
+            "https://errata.rockylinux.org/RLSA-2026:98502",
             "https://github.com/golang/go/issues/80528",
             "https://go.dev/cl/804261",
             "https://go.dev/issue/80528",
@@ -6608,7 +6679,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:89760",
             "https://access.redhat.com/errata/RHSA-2026:98502",
             "https://access.redhat.com/security/cve/CVE-2026-78667",
             "https://bugzilla.redhat.com/2515815",
@@ -6618,13 +6688,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2548336",
             "https://bugzilla.redhat.com/2548341",
             "https://bugzilla.redhat.com/2556068",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98502.html",
-            "https://errata.rockylinux.org/RLSA-2026:89760",
+            "https://errata.rockylinux.org/RLSA-2026:98502",
             "https://github.com/golang/go/issues/81858",
             "https://go.dev/cl/847309",
             "https://go.dev/issue/81858",
@@ -6692,8 +6772,8 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:88189",
             "https://access.redhat.com/errata/RHSA-2026:93617",
+            "https://access.redhat.com/errata/RHSA-2026:98479",
             "https://access.redhat.com/security/cve/CVE-2026-78669",
             "https://advisory.echohq.com/cve/CVE-2026-78669",
             "https://bugzilla.redhat.com/2548334",
@@ -6701,17 +6781,25 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2548341",
             "https://bugzilla.redhat.com/2548344",
             "https://bugzilla.redhat.com/2556068",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515820",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515838",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2548344",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56858",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-93617.html",
-            "https://errata.rockylinux.org/RLSA-2026:88189",
+            "https://errata.rockylinux.org/RLSA-2026:98479",
             "https://github.com/golang/go/issues/81742",
             "https://go.dev/cl/847186",
             "https://go.dev/cl/847308",
@@ -6779,7 +6867,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:88189",
             "https://access.redhat.com/errata/RHSA-2026:98502",
             "https://access.redhat.com/security/cve/CVE-2026-97031",
             "https://bugzilla.redhat.com/2515815",
@@ -6789,17 +6876,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2548336",
             "https://bugzilla.redhat.com/2548341",
             "https://bugzilla.redhat.com/2556068",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548344",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98502.html",
-            "https://errata.rockylinux.org/RLSA-2026:88189",
+            "https://errata.rockylinux.org/RLSA-2026:98502",
             "https://go.dev/cl/847312",
             "https://go.dev/issue/81855",
             "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI",
@@ -6811,6 +6904,259 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "PublishedDate": "2026-10-08T23:17:06.037Z",
           "LastModifiedDate": "2026-10-09T16:35:35.9Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97044",
+          "VendorIDs": [
+            "GO-2026-7051"
+          ],
+          "PkgID": "stdlib@v1.26.5",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.5",
+            "UID": "6fa919811dab4c12"
+          },
+          "InstalledVersion": "v1.26.5",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
+            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97044",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:fdba0e118322c0248b4284b815cdbbbc3da25d2b3dd57711c6bb58d836e42b7e",
+          "Title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion",
+          "Description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-97044",
+            "https://advisory.echohq.com/cve/CVE-2026-97044",
+            "https://go.dev/cl/851666",
+            "https://go.dev/cl/851765",
+            "https://go.dev/cl/868821",
+            "https://go.dev/cl/868822",
+            "https://go.dev/issue/82374",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97044.html",
+            "https://linux.oracle.com/errata/ELSA-2026-115888.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97044",
+            "https://pkg.go.dev/vuln/GO-2026-7051",
+            "https://www.cve.org/CVERecord?id=CVE-2026-97044"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.41Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97047",
+          "VendorIDs": [
+            "GO-2026-7052"
+          ],
+          "PkgID": "stdlib@v1.26.5",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.5",
+            "UID": "6fa919811dab4c12"
+          },
+          "InstalledVersion": "v1.26.5",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
+            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97047",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:b260b8c3f9e632800db0a55bfe24e7e53a7cf82e04bd22f8f53ac96606b39f5c",
+          "Title": "A malicious backend returning a very large number of trailers could ca ...",
+          "Description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-407"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "azure": 2,
+            "oracle-oval": 3
+          },
+          "References": [
+            "https://advisory.echohq.com/cve/CVE-2026-97047",
+            "https://go.dev/cl/862201",
+            "https://go.dev/cl/868107",
+            "https://go.dev/cl/868481",
+            "https://go.dev/cl/868821",
+            "https://go.dev/issue/82948",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97047.html",
+            "https://linux.oracle.com/errata/ELSA-2026-115888.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97047",
+            "https://pkg.go.dev/vuln/GO-2026-7052"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.54Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97048",
+          "VendorIDs": [
+            "GO-2026-7037"
+          ],
+          "PkgID": "stdlib@v1.26.5",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.5",
+            "UID": "6fa919811dab4c12"
+          },
+          "InstalledVersion": "v1.26.5",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
+            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97048",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:a880c6734fbd17c5fa27e1c00bdce7579fee1ec203f4fdf7666e9e7f8a4d413c",
+          "Title": "A maliciously-crafted Content-Type or Content-Disposition header could ...",
+          "Description": "A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-1325"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "oracle-oval": 3
+          },
+          "References": [
+            "https://go.dev/cl/870223",
+            "https://go.dev/issue/83243",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97048.html",
+            "https://linux.oracle.com/errata/ELSA-2026-115888.html",
+            "https://pkg.go.dev/vuln/GO-2026-7037"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.653Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97049",
+          "VendorIDs": [
+            "GO-2026-7039"
+          ],
+          "PkgID": "stdlib@v1.26.5",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.5",
+            "UID": "6fa919811dab4c12"
+          },
+          "InstalledVersion": "v1.26.5",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
+            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97049",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:083f199aa5bac26006552103047c7396f68063253d6b8d2253946043899154f4",
+          "Title": "A Content-Disposition header containing a small field and/or file name ...",
+          "Description": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-401"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "oracle-oval": 3
+          },
+          "References": [
+            "https://go.dev/cl/870224",
+            "https://go.dev/issue/83244",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97049.html",
+            "https://linux.oracle.com/errata/ELSA-2026-115888.html",
+            "https://pkg.go.dev/vuln/GO-2026-7039"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.75Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97053",
+          "VendorIDs": [
+            "GO-2026-7049"
+          ],
+          "PkgID": "stdlib@v1.26.5",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.5",
+            "UID": "6fa919811dab4c12"
+          },
+          "InstalledVersion": "v1.26.5",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
+            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97053",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:a504062128c4123602385b0cc3089248380f4c484eee50750caf22c85cba39bd",
+          "Title": "Under certain circumstances, an HTTPS proxy could observe the content  ...",
+          "Description": "Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-923"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "oracle-oval": 3
+          },
+          "References": [
+            "https://go.dev/cl/865664",
+            "https://go.dev/cl/865947",
+            "https://go.dev/cl/867325",
+            "https://go.dev/issue/83349",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97053.html",
+            "https://linux.oracle.com/errata/ELSA-2026-115888.html",
+            "https://pkg.go.dev/vuln/GO-2026-7049"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.98Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
         },
         {
           "VulnerabilityID": "CVE-2026-56866",
@@ -6864,7 +7210,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:86196",
-            "https://access.redhat.com/errata/RHSA-2026:86203",
             "https://access.redhat.com/security/cve/CVE-2026-56866",
             "https://bugzilla.redhat.com/2548334",
             "https://bugzilla.redhat.com/2548336",
@@ -6902,7 +7247,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032",
             "https://errata.almalinux.org/9/ALSA-2026-86196.html",
-            "https://errata.rockylinux.org/RLSA-2026:86203",
+            "https://errata.rockylinux.org/RLSA-2026:86196",
             "https://github.com/golang/go/issues/81740",
             "https://go.dev/cl/847306",
             "https://go.dev/issue/81740",
@@ -6969,7 +7314,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:86196",
-            "https://access.redhat.com/errata/RHSA-2026:86203",
             "https://access.redhat.com/security/cve/CVE-2026-78659",
             "https://advisory.echohq.com/cve/CVE-2026-78659",
             "https://bugzilla.redhat.com/2548334",
@@ -7008,7 +7352,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032",
             "https://errata.almalinux.org/9/ALSA-2026-86196.html",
-            "https://errata.rockylinux.org/RLSA-2026:86203",
+            "https://errata.rockylinux.org/RLSA-2026:86196",
             "https://github.com/golang/go/issues/81857",
             "https://go.dev/cl/847185",
             "https://go.dev/cl/847314",
@@ -7079,46 +7423,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:86203",
             "https://access.redhat.com/errata/RHSA-2026:90424",
+            "https://access.redhat.com/errata/RHSA-2026:90462",
             "https://access.redhat.com/security/cve/CVE-2026-78660",
             "https://advisory.echohq.com/cve/CVE-2026-78660",
             "https://bugzilla.redhat.com/2528050",
             "https://bugzilla.redhat.com/2548334",
             "https://bugzilla.redhat.com/2556068",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2402034",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548335",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548337",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548338",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548339",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548340",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548342",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548343",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548344",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548345",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548346",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548347",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-11395",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56866",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78659",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78660",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78663",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94439",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94444",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94447",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94448",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97030",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032",
             "https://errata.almalinux.org/9/ALSA-2026-90424.html",
-            "https://errata.rockylinux.org/RLSA-2026:86203",
+            "https://errata.rockylinux.org/RLSA-2026:90462",
             "https://github.com/golang/go/issues/81115",
             "https://go.dev/cl/835145",
             "https://go.dev/cl/836385",
@@ -7187,7 +7508,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:86196",
-            "https://access.redhat.com/errata/RHSA-2026:86203",
             "https://access.redhat.com/security/cve/CVE-2026-78663",
             "https://advisory.echohq.com/cve/CVE-2026-78663",
             "https://bugzilla.redhat.com/2548334",
@@ -7226,7 +7546,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032",
             "https://errata.almalinux.org/9/ALSA-2026-86196.html",
-            "https://errata.rockylinux.org/RLSA-2026:86203",
+            "https://errata.rockylinux.org/RLSA-2026:86196",
             "https://github.com/golang/go/issues/81743",
             "https://go.dev/cl/847187",
             "https://go.dev/cl/847310",
@@ -7294,7 +7614,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:86196",
-            "https://access.redhat.com/errata/RHSA-2026:86203",
             "https://access.redhat.com/security/cve/CVE-2026-94439",
             "https://bugzilla.redhat.com/2548334",
             "https://bugzilla.redhat.com/2548336",
@@ -7332,7 +7651,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032",
             "https://errata.almalinux.org/9/ALSA-2026-86196.html",
-            "https://errata.rockylinux.org/RLSA-2026:86203",
+            "https://errata.rockylinux.org/RLSA-2026:86196",
             "https://github.com/golang/go/issues/81744",
             "https://go.dev/cl/847311",
             "https://go.dev/issue/81744",
@@ -7397,7 +7716,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:88189",
             "https://access.redhat.com/errata/RHSA-2026:98502",
             "https://access.redhat.com/security/cve/CVE-2026-94440",
             "https://bugzilla.redhat.com/2515815",
@@ -7407,17 +7725,23 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://bugzilla.redhat.com/2548336",
             "https://bugzilla.redhat.com/2548341",
             "https://bugzilla.redhat.com/2556068",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515815",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515827",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2515839",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2548334",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2548336",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2548341",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2548344",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2556068",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://errata.almalinux.org/9/ALSA-2026-98502.html",
-            "https://errata.rockylinux.org/RLSA-2026:88189",
+            "https://errata.rockylinux.org/RLSA-2026:98502",
             "https://github.com/golang/go/issues/81741",
             "https://go.dev/cl/847307",
             "https://go.dev/issue/81741",
@@ -7483,7 +7807,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:86196",
-            "https://access.redhat.com/errata/RHSA-2026:86203",
             "https://access.redhat.com/security/cve/CVE-2026-94448",
             "https://bugzilla.redhat.com/2548334",
             "https://bugzilla.redhat.com/2548336",
@@ -7521,7 +7844,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032",
             "https://errata.almalinux.org/9/ALSA-2026-86196.html",
-            "https://errata.rockylinux.org/RLSA-2026:86203",
+            "https://errata.rockylinux.org/RLSA-2026:86196",
             "https://go.dev/cl/839866",
             "https://go.dev/issue/81821",
             "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI",
@@ -7583,7 +7906,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:86196",
-            "https://access.redhat.com/errata/RHSA-2026:86203",
             "https://access.redhat.com/security/cve/CVE-2026-97030",
             "https://bugzilla.redhat.com/2548334",
             "https://bugzilla.redhat.com/2548336",
@@ -7621,7 +7943,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032",
             "https://errata.almalinux.org/9/ALSA-2026-86196.html",
-            "https://errata.rockylinux.org/RLSA-2026:86203",
+            "https://errata.rockylinux.org/RLSA-2026:86196",
             "https://go.dev/cl/840925",
             "https://go.dev/issue/81823",
             "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI",
@@ -7684,7 +8006,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:86196",
-            "https://access.redhat.com/errata/RHSA-2026:86203",
             "https://access.redhat.com/security/cve/CVE-2026-97032",
             "https://advisory.echohq.com/cve/CVE-2026-97032",
             "https://bugzilla.redhat.com/2548334",
@@ -7723,8 +8044,9 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032",
             "https://errata.almalinux.org/9/ALSA-2026-86196.html",
-            "https://errata.rockylinux.org/RLSA-2026:86203",
+            "https://errata.rockylinux.org/RLSA-2026:86196",
             "https://github.com/golang/go/issues/81867",
+            "https://github.com/golang/net/commit/18ece0ce30bc35fa81fe72028bf309bb3ff3f4a5",
             "https://go.dev/cl/847188",
             "https://go.dev/cl/847313",
             "https://go.dev/issue/81867",
@@ -7791,7 +8113,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:102586",
-            "https://access.redhat.com/errata/RHSA-2026:102592",
             "https://access.redhat.com/security/cve/CVE-2026-97054",
             "https://bugzilla.redhat.com/2571442",
             "https://bugzilla.redhat.com/2571443",
@@ -7831,7 +8152,7 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97043",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97054",
             "https://errata.almalinux.org/9/ALSA-2026-102586.html",
-            "https://errata.rockylinux.org/RLSA-2026:102592",
+            "https://errata.rockylinux.org/RLSA-2026:102586",
             "https://go.dev/cl/862185",
             "https://go.dev/issue/82563",
             "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM",
@@ -7904,201 +8225,6 @@ Valid keys: `+JSON.stringify(Object.keys(_),null,"  "));var re=J(H,Q,V,Y,X+"."+Q
           ],
           "PublishedDate": "2026-10-08T23:17:01.487Z",
           "LastModifiedDate": "2026-10-09T16:35:35.9Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-97044",
-          "VendorIDs": [
-            "GO-2026-7051"
-          ],
-          "PkgID": "stdlib@v1.26.5",
-          "PkgName": "stdlib",
-          "PkgIdentifier": {
-            "PURL": "pkg:golang/stdlib@v1.26.5",
-            "UID": "6fa919811dab4c12"
-          },
-          "InstalledVersion": "v1.26.5",
-          "FixedVersion": "1.26.12, 1.27.5",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
-            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97044",
-          "DataSource": {
-            "ID": "govulndb",
-            "Name": "The Go Vulnerability Database",
-            "URL": "https://pkg.go.dev/vuln/"
-          },
-          "Fingerprint": "sha256:fdba0e118322c0248b4284b815cdbbbc3da25d2b3dd57711c6bb58d836e42b7e",
-          "Title": "Conversion of Unicode hostnames to ASCII did not limit the maximum siz ...",
-          "Description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
-          "Severity": "UNKNOWN",
-          "References": [
-            "https://advisory.echohq.com/cve/CVE-2026-97044",
-            "https://go.dev/cl/851666",
-            "https://go.dev/cl/851765",
-            "https://go.dev/cl/868821",
-            "https://go.dev/cl/868822",
-            "https://go.dev/issue/82374",
-            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
-            "https://pkg.go.dev/vuln/GO-2026-7051"
-          ],
-          "PublishedDate": "2026-12-10T22:21:08.41Z",
-          "LastModifiedDate": "2026-12-10T22:21:08.41Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-97047",
-          "VendorIDs": [
-            "GO-2026-7052"
-          ],
-          "PkgID": "stdlib@v1.26.5",
-          "PkgName": "stdlib",
-          "PkgIdentifier": {
-            "PURL": "pkg:golang/stdlib@v1.26.5",
-            "UID": "6fa919811dab4c12"
-          },
-          "InstalledVersion": "v1.26.5",
-          "FixedVersion": "1.26.12, 1.27.5",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
-            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97047",
-          "DataSource": {
-            "ID": "govulndb",
-            "Name": "The Go Vulnerability Database",
-            "URL": "https://pkg.go.dev/vuln/"
-          },
-          "Fingerprint": "sha256:b260b8c3f9e632800db0a55bfe24e7e53a7cf82e04bd22f8f53ac96606b39f5c",
-          "Title": "A malicious backend returning a very large number of trailers could ca ...",
-          "Description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
-          "Severity": "UNKNOWN",
-          "References": [
-            "https://advisory.echohq.com/cve/CVE-2026-97047",
-            "https://go.dev/cl/862201",
-            "https://go.dev/cl/868107",
-            "https://go.dev/cl/868481",
-            "https://go.dev/cl/868821",
-            "https://go.dev/issue/82948",
-            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
-            "https://pkg.go.dev/vuln/GO-2026-7052"
-          ],
-          "PublishedDate": "2026-12-10T22:21:08.54Z",
-          "LastModifiedDate": "2026-12-10T22:21:08.54Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-97048",
-          "VendorIDs": [
-            "GO-2026-7037"
-          ],
-          "PkgID": "stdlib@v1.26.5",
-          "PkgName": "stdlib",
-          "PkgIdentifier": {
-            "PURL": "pkg:golang/stdlib@v1.26.5",
-            "UID": "6fa919811dab4c12"
-          },
-          "InstalledVersion": "v1.26.5",
-          "FixedVersion": "1.26.12, 1.27.5",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
-            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97048",
-          "DataSource": {
-            "ID": "govulndb",
-            "Name": "The Go Vulnerability Database",
-            "URL": "https://pkg.go.dev/vuln/"
-          },
-          "Fingerprint": "sha256:a880c6734fbd17c5fa27e1c00bdce7579fee1ec203f4fdf7666e9e7f8a4d413c",
-          "Title": "A maliciously-crafted Content-Type or Content-Disposition header could ...",
-          "Description": "A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.",
-          "Severity": "UNKNOWN",
-          "References": [
-            "https://go.dev/cl/870223",
-            "https://go.dev/issue/83243",
-            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
-            "https://pkg.go.dev/vuln/GO-2026-7037"
-          ],
-          "PublishedDate": "2026-12-10T22:21:08.653Z",
-          "LastModifiedDate": "2026-12-10T22:21:08.653Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-97049",
-          "VendorIDs": [
-            "GO-2026-7039"
-          ],
-          "PkgID": "stdlib@v1.26.5",
-          "PkgName": "stdlib",
-          "PkgIdentifier": {
-            "PURL": "pkg:golang/stdlib@v1.26.5",
-            "UID": "6fa919811dab4c12"
-          },
-          "InstalledVersion": "v1.26.5",
-          "FixedVersion": "1.26.12, 1.27.5",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
-            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97049",
-          "DataSource": {
-            "ID": "govulndb",
-            "Name": "The Go Vulnerability Database",
-            "URL": "https://pkg.go.dev/vuln/"
-          },
-          "Fingerprint": "sha256:083f199aa5bac26006552103047c7396f68063253d6b8d2253946043899154f4",
-          "Title": "A Content-Disposition header containing a small field and/or file name ...",
-          "Description": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.",
-          "Severity": "UNKNOWN",
-          "References": [
-            "https://go.dev/cl/870224",
-            "https://go.dev/issue/83244",
-            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
-            "https://pkg.go.dev/vuln/GO-2026-7039"
-          ],
-          "PublishedDate": "2026-12-10T22:21:08.75Z",
-          "LastModifiedDate": "2026-12-10T22:21:08.75Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-97053",
-          "VendorIDs": [
-            "GO-2026-7049"
-          ],
-          "PkgID": "stdlib@v1.26.5",
-          "PkgName": "stdlib",
-          "PkgIdentifier": {
-            "PURL": "pkg:golang/stdlib@v1.26.5",
-            "UID": "6fa919811dab4c12"
-          },
-          "InstalledVersion": "v1.26.5",
-          "FixedVersion": "1.26.12, 1.27.5",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:cfed0f6a37fbbb46db03be56b2ccf7d4996d2b5638ebfa193652d7879f542b09",
-            "DiffID": "sha256:99b5fc9e7e4d1bdee60428b9c5c4af105d3db9dfa81f1b8be7e9d63b3f7b63a7"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97053",
-          "DataSource": {
-            "ID": "govulndb",
-            "Name": "The Go Vulnerability Database",
-            "URL": "https://pkg.go.dev/vuln/"
-          },
-          "Fingerprint": "sha256:a504062128c4123602385b0cc3089248380f4c484eee50750caf22c85cba39bd",
-          "Title": "Under certain circumstances, an HTTPS proxy could observe the content  ...",
-          "Description": "Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.",
-          "Severity": "UNKNOWN",
-          "References": [
-            "https://go.dev/cl/865664",
-            "https://go.dev/cl/865947",
-            "https://go.dev/cl/867325",
-            "https://go.dev/issue/83349",
-            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
-            "https://pkg.go.dev/vuln/GO-2026-7049"
-          ],
-          "PublishedDate": "2026-12-10T22:21:08.98Z",
-          "LastModifiedDate": "2026-12-10T22:21:08.98Z"
         }
       ]
     }
