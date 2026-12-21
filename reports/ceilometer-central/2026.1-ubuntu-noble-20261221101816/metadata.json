@@ -1,0 +1,9 @@
+{
+  "image": "ceilometer-central",
+  "tag": "2026.1-ubuntu-noble-20261221101816",
+  "digest": "sha256:e47edc39f117f89cfa8f4fb404b269c1bfb1d69eca35d82d9a305510ac1a9b35",
+  "image_reference": "ghcr.io/cloudification-io/ceilometer-central@sha256:e47edc39f117f89cfa8f4fb404b269c1bfb1d69eca35d82d9a305510ac1a9b35",
+  "generated_at": "2026-12-21T10:19:33.847752+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}

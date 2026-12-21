@@ -1,0 +1,9 @@
+{
+  "image": "gnocchi-api",
+  "tag": "2026.1-ubuntu-noble-20261221101821",
+  "digest": "sha256:2dd944e4c58e5434e54041a9e9f2f20ab1c6261c8218e648c7325a1e762e138b",
+  "image_reference": "ghcr.io/cloudification-io/gnocchi-api@sha256:2dd944e4c58e5434e54041a9e9f2f20ab1c6261c8218e648c7325a1e762e138b",
+  "generated_at": "2026-12-21T10:19:43.607815+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}
