@@ -1,0 +1,9 @@
+{
+  "image": "designate-backend-bind9",
+  "tag": "2025.1-ubuntu-noble-20261228110128",
+  "digest": "sha256:37a05c578e828f1f457b9bb1744b600fcb576a38a813a9d11d6e95007de0111d",
+  "image_reference": "ghcr.io/cloudification-io/designate-backend-bind9@sha256:37a05c578e828f1f457b9bb1744b600fcb576a38a813a9d11d6e95007de0111d",
+  "generated_at": "2026-12-28T11:03:19.425250+00:00",
+  "report": "index.html",
+  "critical_vulnerabilities": 0
+}
